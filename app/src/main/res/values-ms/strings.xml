@@ -50,4 +50,16 @@
     <string name="route_summary">%1$d tempat · %2$d laluan</string>
     <string name="route_load_failed">Tidak dapat muat naik peta kampus: %1$s</string>
     <string name="route_not_verified">belum disahkan</string>
+
+    <!-- M6 Profile screen -->
+    <string name="profile_title">Profil</string>
+    <string name="profile_saved_locations">Lokasi Tersimpan</string>
+    <string name="profile_language">Bahasa</string>
+    <string name="profile_accessibility">Tetapan Kebolehcapaian</string>
+    <string name="profile_health">Sensitiviti Kesihatan</string>
+    <string name="profile_sign_out">Log keluar</string>
+    <string name="language_title_back">‹  Bahasa</string>
+    <string name="language_change_confirm">Adakah anda pasti mahu menukar bahasa aplikasi daripada %1$s kepada %2$s?</string>
+    <string name="dialog_no">Tidak</string>
+    <string name="dialog_yes">Ya</string>
 </resources>

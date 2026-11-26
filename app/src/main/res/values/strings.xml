@@ -73,6 +73,20 @@
         <item>Other</item>
     </string-array>
 
+    <!-- M6 Profile screen -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_saved_locations">Saved Locations</string>
+    <string name="profile_language">Language</string>
+    <string name="profile_accessibility">Accessibility Settings</string>
+    <string name="profile_health">Health Sensitivities</string>
+    <string name="profile_sign_out">Sign out</string>
+    <string name="language_title_back">‹  Language</string>
+    <string name="language_english">English</string>
+    <string name="language_malay">Bahasa Melayu</string>
+    <string name="language_change_confirm">Are you sure you want to change the app\'s language from %1$s to %2$s?</string>
+    <string name="dialog_no">No</string>
+    <string name="dialog_yes">Yes</string>
+
     <!-- M7 Emergency info -->
     <string name="emergency_call_security">UM SECURITY</string>
     <string name="emergency_call_999">CALL 999</string>

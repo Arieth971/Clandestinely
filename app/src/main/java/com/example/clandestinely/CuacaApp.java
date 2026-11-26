@@ -5,6 +5,9 @@ import android.app.NotificationManager;
 import android.content.pm.ApplicationInfo;
 import android.os.Build;
 
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
+
 import com.example.clandestinely.alerts.AlertCheckWorker;
 import com.example.clandestinely.alerts.AlertNotifier;
 import com.example.clandestinely.ui.theme.ThemeHelper;
@@ -16,6 +19,8 @@ public class CuacaApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        String lang = getSharedPreferences("settings", MODE_PRIVATE).getString("language", "en");
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang));
         ThemeHelper.apply(this);
         createAlertChannel();
         setUpAppCheck();
