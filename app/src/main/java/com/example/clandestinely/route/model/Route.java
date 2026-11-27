@@ -20,6 +20,8 @@ public final class Route {
     private final List<String> nodeIds;
     private final List<Edge> edges;
     private final double distanceM;
+    private final double roofedM;
+    private final double averageShade;
 
     public Route(String fromId, String toId, List<String> nodeIds, List<Edge> edges) {
         this.fromId = fromId;
@@ -27,10 +29,20 @@ public final class Route {
         this.nodeIds = Collections.unmodifiableList(nodeIds);
         this.edges = Collections.unmodifiableList(edges);
         double total = 0;
+        double roofed = 0;
+        double shadeTimesMetres = 0;
         for (Edge edge : edges) {
             total += edge.getDistanceM();
+            if (Boolean.TRUE.equals(edge.getCovered())) {
+                roofed += edge.getDistanceM();
+            }
+            if (edge.getShadeScore() != null) {   // unknown shade counts as 0
+                shadeTimesMetres += edge.getDistanceM() * Math.max(0, Math.min(1, edge.getShadeScore()));
+            }
         }
         this.distanceM = total;
+        this.roofedM = roofed;
+        this.averageShade = total > 0 ? shadeTimesMetres / total : 0;
     }
 
     public String getFromId() { return fromId; }
@@ -44,6 +56,16 @@ public final class Route {
 
     /** Total walking distance in metres. */
     public double getDistanceM() { return distanceM; }
+
+    /** How many of those metres are under a roof we know about. */
+    public double getRoofedDistanceM() { return roofedM; }
+
+    /**
+     * How shaded the route is overall, from 0 (full sun) to 1 (fully shaded).
+     * Longer paths count more, e.g. 300 m at 0.9 plus 100 m at 0.1 gives 0.7.
+     * Paths with unknown shade count as 0.
+     */
+    public double getAverageShade() { return averageShade; }
 
     /** Estimated walking time in whole minutes (at least 1 for any real walk). */
     public int getWalkingMinutes() {

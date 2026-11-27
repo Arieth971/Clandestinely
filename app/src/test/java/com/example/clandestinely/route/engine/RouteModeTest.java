@@ -93,6 +93,26 @@ public class RouteModeTest {
         assertEquals(cost.of(open), cost.of(unknown), 0.001);
     }
 
+    @Test
+    public void routeAddsUpRoofedMetresAndAverageShade() {
+        Route fastest = new RouteFinder(tinyMap()).find("A", "C", RouteMode.FASTEST.cost());
+        Route driest = new RouteFinder(tinyMap()).find("A", "C", RouteMode.DRIEST.cost());
+        assertEquals(0.0, fastest.getRoofedDistanceM(), 0.001);
+        assertEquals(0.2, fastest.getAverageShade(), 0.001);
+        assertEquals(300.0, driest.getRoofedDistanceM(), 0.001);
+        assertEquals(0.9, driest.getAverageShade(), 0.001);
+    }
+
+    @Test
+    public void averageShadeWeighsLongerPathsMore() {
+        // 300 m at 0.9 plus 100 m at 0.1 = (270 + 10) / 400 = 0.7
+        Route route = new Route("X", "Z", Arrays.asList("X", "Y", "Z"), Arrays.asList(
+                edge("X-Y", "X", "Y", 300, true, 0.9),
+                edge("Y-Z", "Y", "Z", 100, null, 0.1)));
+        assertEquals(0.7, route.getAverageShade(), 0.001);
+        assertEquals(300.0, route.getRoofedDistanceM(), 0.001);
+    }
+
     // ---------- the real campus graph ----------
 
     private static CampusGraph realMap() throws Exception {
