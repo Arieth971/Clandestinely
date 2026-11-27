@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- M4 Route screen: the campus map, a card on top to pick From/To and show the route,
-     and loading/error states. -->
+<!-- M4 Route screen: the campus map, a card on top to pick From/To and the route mode
+     and show the route, and loading/error states. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -54,6 +54,41 @@
                     android:layout_height="wrap_content"
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Fastest / Shadiest / Driest. Exactly one is always picked. -->
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/route_mode_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:checkedButton="@id/route_mode_fastest"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <Button
+                    android:id="@+id/route_mode_fastest"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/route_mode_fastest" />
+
+                <Button
+                    android:id="@+id/route_mode_shadiest"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/route_mode_shadiest" />
+
+                <Button
+                    android:id="@+id/route_mode_driest"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/route_mode_driest" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
 
             <TextView
                 android:id="@+id/route_result"
