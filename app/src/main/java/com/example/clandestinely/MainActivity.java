@@ -1,18 +1,30 @@
 package com.example.clandestinely;
 
 import android.os.Bundle;
+import android.util.Log;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
+import com.example.clandestinely.ui.report.ReportHazardFragment;
+import com.example.clandestinely.alerts.AlertCheckWorker;
+import com.example.clandestinely.data.repository.UserRepository;
+import com.example.clandestinely.ui.forecast.ForecastFragment;
+import com.example.clandestinely.ui.home.HomeFragment;
 import com.example.clandestinely.ui.route.RouteFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 public class MainActivity extends AppCompatActivity {
+
+    private static final String TAG = "MainActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,16 +38,43 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        // M2: start the background weather alert check (only runs once; KEEP).
+        AlertCheckWorker.schedule(this);
+        // M2: register this phone for push alerts.
+        saveFcmToken();
+
         BottomNavigationView bottomNav = findViewById(R.id.bottom_nav);
+        if (savedInstanceState == null) {
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.fragment_container, new HomeFragment())
+                    .commit();
+            bottomNav.getMenu().setGroupCheckable(0, true, false);   // allow unchecking
+            for (int i = 0; i < bottomNav.getMenu().size(); i++) {
+                bottomNav.getMenu().getItem(i).setChecked(false);    // no tab selected
+            }
+            bottomNav.getMenu().setGroupCheckable(0, true, true);    // back to one-at-a-time
+        }
+        bottomNav.setOnItemReselectedListener(item -> {
+            if (item.getItemId() == R.id.nav_forecast) {
+                bottomNav.getMenu().setGroupCheckable(0, true, true);
+                item.setChecked(true);
+                getSupportFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.fragment_container, new ForecastFragment())
+                        .commit();
+            }
+        });
         bottomNav.setOnItemSelectedListener(item -> {
+            bottomNav.getMenu().setGroupCheckable(0, true, true);
             int id = item.getItemId();
             Fragment fragment;
             if (id == R.id.nav_forecast) {
-                fragment = PlaceholderFragment.newInstance("Forecast");
+                fragment = new ForecastFragment();
             } else if (id == R.id.nav_route) {
                 fragment = new RouteFragment();   // M4 Route screen
             } else if (id == R.id.nav_report) {
-                fragment = PlaceholderFragment.newInstance("Report");
+                fragment = ReportHazardFragment.newInstance();
             } else {
                 fragment = PlaceholderFragment.newInstance("Profile");
             }
@@ -46,8 +85,45 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
-        if (savedInstanceState == null) {
-            bottomNav.setSelectedItemId(R.id.nav_forecast);
-        }
+        // Back: from any tab, return to Home. On Home, Back closes the app as normal.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Fragment current = getSupportFragmentManager()
+                        .findFragmentById(R.id.fragment_container);
+                if (current instanceof HomeFragment) {
+                    setEnabled(false);                          // let the system handle it
+                    getOnBackPressedDispatcher().onBackPressed();
+                    setEnabled(true);
+                    return;
+                }
+                getSupportFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.fragment_container, new HomeFragment())
+                        .commit();
+                // Reset the highlight to the start state without firing the tab listener,
+                // so tapping Forecast from Home still opens it (via the reselect listener).
+                bottomNav.getMenu().findItem(R.id.nav_forecast).setChecked(true);
+                bottomNav.getMenu().setGroupCheckable(0, true, false);   // allow unchecking
+                for (int i = 0; i < bottomNav.getMenu().size(); i++) {
+                    bottomNav.getMenu().getItem(i).setChecked(false);    // no tab selected
+                }
+                bottomNav.getMenu().setGroupCheckable(0, true, true);    // back to one-at-a-time
+            }
+        });
+    }
+
+    /** M2: make sure this phone's push token is saved under the signed-in user. */
+    private void saveFcmToken() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) return;
+
+        FirebaseMessaging.getInstance().getToken()
+                .addOnSuccessListener(token -> {
+                    Log.d(TAG, "FCM token: " + token);       // copy this for send-test-alert.js
+                    new UserRepository().addFcmToken(user.getUid(), token)
+                            .addOnFailureListener(e -> Log.w(TAG, "Couldn't save FCM token.", e));
+                })
+                .addOnFailureListener(e -> Log.w(TAG, "Couldn't get FCM token.", e));
     }
 }

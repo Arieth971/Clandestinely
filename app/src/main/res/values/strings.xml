@@ -1,6 +1,50 @@
 <resources>
     <string name="app_name">Clandestinely</string>
 
+    <!-- M1 Home -->
+    <string name="home_location">Universiti Malaya</string>
+    <string name="home_alerts_title">Alerts/Tips</string>
+    <string name="home_temperature">%1$.0f°C</string>
+    <string name="home_feels_like">Feels like %1$.0f°C</string>
+    <string name="home_humidity">Humidity %1$d%%</string>
+    <string name="home_rain_chance">Rain chance %1$d%%</string>
+    <string name="home_aqi">AQI %1$d</string>
+    <string name="home_aqi_unavailable">AQI unavailable</string>
+    <string name="home_last_updated">Updated %1$s</string>
+    <string name="summary_normal">☀️ No weather warnings right now</string>
+    <string name="summary_rain">🌧️ Rain likely this hour</string>
+    <string name="summary_thunderstorm">⛈️ Thunderstorm on campus</string>
+    <string name="summary_heat">🥵 Very hot outside</string>
+    <string name="summary_haze_sensitive">😷 Haze: unhealthy for sensitive groups</string>
+    <string name="summary_haze_unhealthy">🌫️ Haze: unhealthy air</string>
+
+    <!-- M1 Forecast -->
+    <string name="forecast_location">Kuala Lumpur</string>
+    <string name="forecast_hourly">Hourly Forecast</string>
+    <string name="forecast_daily">Daily Forecast</string>
+    <string name="forecast_hour">%1$s</string>
+    <string name="forecast_temperature">%1$.0f°</string>
+    <string name="forecast_feels_like">Feels %1$.0f°</string>
+  
+    <!-- M1 Forecast cards -->
+    <string name="emoji_normal">☀️</string>
+    <string name="emoji_rain">🌧️</string>
+    <string name="emoji_thunderstorm">⛈️</string>
+    <string name="emoji_heat">🥵</string>
+    <string name="emoji_haze_sensitive">😷</string>
+    <string name="emoji_haze_unhealthy">🌫️</string>
+    <string name="emoji_air_good">😊</string>
+    <string name="aqicard_haze_sensitive">unhealthy for sensitive groups</string>
+    <string name="aqicard_haze_unhealthy">unhealthy air</string>
+    <string name="aqicard_haze_healthy">healthy air</string>
+  
+    <!-- M2 Alerts (notification wording: placeholder, team to confirm) -->
+    <string name="alert_channel_name">Weather alerts</string>
+    <string name="alert_channel_description">Rain, thunderstorm, heat and haze warnings for UM campus</string>
+    <string name="alert_title">Weather alert</string>
+    <string name="alert_rain">🌧️ Rain likely within %1$d minutes</string>
+    <string name="alert_thunderstorm">⛈️ Thunderstorm expected within %1$d minutes</string>
+
     <!-- M4 Route screen -->
     <string name="route_load_failed">Could not load the campus map: %1$s</string>
     <string name="route_not_verified">not verified yet</string>
@@ -10,4 +54,52 @@
     <string name="route_result">Fastest: %1$s m · about %2$d min walk</string>
     <string name="route_same_place">You\'re already there. Pick a different destination.</string>
     <string name="route_not_found">No walking route found between these places</string>
+
+    <string name="report_title">Report a hazard</string>
+    <string name="report_category_label">Category</string>
+    <string name="report_add_photo">Add photo</string>
+    <string name="report_get_location">Use my current location</string>
+    <string name="report_location_fetching">Getting your location…</string>
+    <string name="report_location_result">Location: %1$.5f, %2$.5f</string>
+    <string name="report_location_failed">Could not get location. Check that Location is turned on.</string>
+    <string name="report_location_denied">Location permission denied</string>
+    <string name="report_location_none">Location not set yet</string>
+    <string name="report_submit">Submit report</string>
+    <string name="report_need_login">Please sign in to report a hazard</string>
+    <string name="report_need_location">Tap "Use my current location" first</string>
+    <string name="report_submitting">Submitting…</string>
+    <string name="report_submit_success">Report submitted. Thank you!</string>
+    <string name="report_submit_failed">Could not submit report: %1$s</string>
+
+    <string-array name="hazard_categories">
+        <item>Flood</item>
+        <item>Fallen tree</item>
+        <item>Blocked drain</item>
+        <item>Other</item>
+    </string-array>
+
+    <!-- M7 Emergency info -->
+    <string name="emergency_call_security">UM SECURITY</string>
+    <string name="emergency_call_999">CALL 999</string>
+    <string name="emergency_directory_title">UM &amp; Pantai Emergency Directory</string>
+    <string name="emergency_ambulance_name">PPUM / UMMC Ambulance Hotline</string>
+    <string name="emergency_ambulance_detail">03-7949 2898 • Severe injuries &amp; lightning strikes</string>
+    <string name="emergency_ambulance_call">Call Ambulance</string>
+    <string name="emergency_clinic_name">UM Student Health Clinic (Klinik Pelajar)</string>
+    <string name="emergency_clinic_detail">03-7967 3212 • Campus medical care</string>
+    <string name="emergency_clinic_call">Call Clinic</string>
+    <string name="emergency_bomba_name">Bomba (Pantai Fire &amp; Rescue)</string>
+    <string name="emergency_bomba_detail">03-2282 4444 • Flash floods &amp; trapped vehicles</string>
+    <string name="emergency_bomba_call">Call Bomba</string>
+    <string name="emergency_jpphb_name">JPPHB (UM Estates &amp; Facilities)</string>
+    <string name="emergency_jpphb_detail">03-7967 3999 • Fallen trees &amp; damaged facilities (8am–5pm)</string>
+    <string name="emergency_jpphb_call">Call JPPHB</string>
+    <string name="emergency_sop_title">Campus Weather Hazard SOPs (Tap to Expand)</string>
+    <string name="emergency_sop_expand">Expand</string>
+    <string name="emergency_sop_lightning_title">⚡ Thunderstorms &amp; Lightning</string>
+    <string name="emergency_sop_lightning_body">• Move immediately inside concrete faculty buildings, Central Library, or Kolej Kediaman.\n• Avoid open areas such as Varsity Lake, Varsity Field, and campus bus stops without lightning protection.\n• Never shelter under tall trees.</string>
+    <string name="emergency_sop_trees_title">🌳 Fallen Trees &amp; Slope Landslips</string>
+    <string name="emergency_sop_trees_body">• Stay alert along tree-lined routes (Lingkungan Budi) during strong gusts.\n• Keep at least 10 meters away from downed power cables.\n• Report blocked campus roads immediately to UM Security (03-7967 7777).</string>
+    <string name="emergency_sop_flood_title">🌊 Flash Floods &amp; Road Ponding</string>
+    <string name="emergency_sop_flood_body">• Avoid low-lying campus exits and underpasses near KL Gate and Pantai Gate during heavy downpours.\n• Never drive or walk through moving floodwater.\n• Move parked vehicles to higher ground if water levels rise.</string>
 </resources>

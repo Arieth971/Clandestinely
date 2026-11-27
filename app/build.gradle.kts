@@ -40,19 +40,35 @@ dependencies {
     implementation(libs.material)
     implementation(libs.osmdroid.android)
     implementation(libs.viewpager2) // onboarding slides
+    implementation(libs.androidx.work) // M2 background alert check
     testImplementation(libs.junit)
     testImplementation("org.json:json:20240303") // lets the unit tests read rule_tips_v1.json
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
 
     // Firebase
-    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-storage")
+    implementation("com.google.firebase:firebase-messaging")
+
+    // M3 smart tips: Gemini through Firebase AI Logic, protected by App Check
+    implementation("com.google.firebase:firebase-ai")
+    implementation("com.google.firebase:firebase-appcheck-debug")
+    implementation("com.google.firebase:firebase-appcheck-playintegrity")
+    implementation("com.google.guava:guava:31.0.1-android")      // ListenableFuture for Java
+    implementation("org.reactivestreams:reactive-streams:1.0.4") // needed by the Java API
 
     // Google sign-in
     implementation("androidx.credentials:credentials:1.3.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
+
+    // Location
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+
+    // Retrofit
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
 }

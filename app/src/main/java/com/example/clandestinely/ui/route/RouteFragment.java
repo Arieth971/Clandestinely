@@ -14,6 +14,8 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.clandestinely.R;
+import com.example.clandestinely.data.repository.HazardRepository;
+import com.example.clandestinely.ui.report.HazardMarkerManager;
 import com.example.clandestinely.route.model.CampusGraph;
 import com.example.clandestinely.route.model.Node;
 import com.example.clandestinely.route.model.Route;
@@ -48,6 +50,7 @@ public class RouteFragment extends Fragment {
 
     private MapView mapView;
     private RouteViewModel viewModel;
+    private HazardMarkerManager hazardMarkers;
 
     public RouteFragment() {
         super(R.layout.fragment_route);
@@ -80,6 +83,7 @@ public class RouteFragment extends Fragment {
         mapView.getZoomController().setVisibility(CustomZoomButtonsController.Visibility.NEVER);
         mapView.getController().setZoom(START_ZOOM);
         mapView.getController().setCenter(UM_CENTRE);
+        hazardMarkers = new HazardMarkerManager(requireContext(), mapView, new HazardRepository());
 
         viewModel = new ViewModelProvider(this).get(RouteViewModel.class);
 
@@ -87,6 +91,7 @@ public class RouteFragment extends Fragment {
         viewModel.getGraph().observe(getViewLifecycleOwner(), graph -> {
             progress.setVisibility(View.GONE);
             CampusMapRenderer.draw(mapView, graph);
+            hazardMarkers.refresh();   // Intan's hazard pins go on top after each redraw
             List<Node> places = placesByName(graph);
             setUpPicker(fromField, places, viewModel::setFrom);
             setUpPicker(toField, places, viewModel::setTo);
@@ -149,6 +154,18 @@ public class RouteFragment extends Fragment {
     }
 
     @Override
+    public void onStart() {
+        super.onStart();
+        if (hazardMarkers != null) hazardMarkers.start();
+    }
+
+    @Override
+    public void onStop() {
+        if (hazardMarkers != null) hazardMarkers.stop();
+        super.onStop();
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         if (mapView != null) {
@@ -170,6 +187,7 @@ public class RouteFragment extends Fragment {
             mapView.onDetach();
             mapView = null;
         }
+        hazardMarkers = null;
         super.onDestroyView();
     }
 
