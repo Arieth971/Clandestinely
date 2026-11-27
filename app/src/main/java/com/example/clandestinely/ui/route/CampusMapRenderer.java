@@ -79,7 +79,8 @@ public final class CampusMapRenderer {
 
     /**
      * Draws the chosen route as a thick navy line with a white border in the route layer.
-     * Passing null (or an empty route) just clears the layer. It then zooms so the whole route fits.
+     * Passing null (or an empty route) just clears the layer. This never moves the camera:
+     * call zoomToRoute() for that, and only when the user has picked a new route.
      */
     public static void showRoute(MapView map, CampusGraph graph, Route route) {
         FolderOverlay layer = routeLayer(map);
@@ -88,9 +89,25 @@ public final class CampusMapRenderer {
             List<GeoPoint> points = pointsOf(route, graph);
             layer.add(routeLine(map, points, COLOR_ROUTE_BORDER, 16f));   // wide white line underneath
             layer.add(routeLine(map, points, COLOR_ROUTE, 10f));          // navy line on top
-            map.zoomToBoundingBox(BoundingBox.fromGeoPoints(points), true, ROUTE_PADDING_PX);
         }
         map.invalidate();
+    }
+
+    /**
+     * Zooms so the whole route is on screen. If the map hasn't been laid out yet (its width and
+     * height are still 0, e.g. right after rotating), the zoom waits until it has been.
+     */
+    public static void zoomToRoute(MapView map, CampusGraph graph, Route route) {
+        if (route == null || route.getEdges().isEmpty()) {
+            return;
+        }
+        BoundingBox box = BoundingBox.fromGeoPoints(pointsOf(route, graph));
+        if (map.getWidth() > 0 && map.getHeight() > 0) {
+            map.zoomToBoundingBox(box, true, ROUTE_PADDING_PX);
+        } else {
+            map.addOnFirstLayoutListener((view, left, top, right, bottom) ->
+                    map.zoomToBoundingBox(box, false, ROUTE_PADDING_PX));
+        }
     }
 
     /** The route layer made by draw(); if draw() hasn't run yet, one is added now. */

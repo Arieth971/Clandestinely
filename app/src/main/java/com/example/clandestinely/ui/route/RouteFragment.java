@@ -81,11 +81,17 @@ public class RouteFragment extends Fragment {
         mapView.setTileSource(TileSourceFactory.MAPNIK);
         mapView.setMultiTouchControls(true);
         mapView.getZoomController().setVisibility(CustomZoomButtonsController.Visibility.NEVER);
-        mapView.getController().setZoom(START_ZOOM);
-        mapView.getController().setCenter(UM_CENTRE);
         hazardMarkers = new HazardMarkerManager(requireContext(), mapView, new HazardRepository());
 
-        viewModel = new ViewModelProvider(this).get(RouteViewModel.class);
+        // Shared with the activity, so the picks, route and map position survive rotation and tab switches.
+        viewModel = new ViewModelProvider(requireActivity()).get(RouteViewModel.class);
+        if (viewModel.hasSavedCamera()) {
+            mapView.getController().setZoom(viewModel.getCameraZoom());
+            mapView.getController().setCenter(new GeoPoint(viewModel.getCameraLat(), viewModel.getCameraLon()));
+        } else {
+            mapView.getController().setZoom(START_ZOOM);
+            mapView.getController().setCenter(UM_CENTRE);
+        }
 
         // 1. When the map data is loaded: draw it and fill the two pickers.
         viewModel.getGraph().observe(getViewLifecycleOwner(), graph -> {
@@ -101,10 +107,14 @@ public class RouteFragment extends Fragment {
         });
 
         // 2. When a route is found: draw it and say how long it is.
+        //    Only a NEW route moves the camera; showing the same route again leaves the map where the user put it.
         viewModel.getRoute().observe(getViewLifecycleOwner(), route -> {
             CampusGraph graph = viewModel.getGraph().getValue();
             if (graph != null) {
                 CampusMapRenderer.showRoute(mapView, graph, route);
+                if (viewModel.takeZoomRequest()) {
+                    CampusMapRenderer.zoomToRoute(mapView, graph, route);
+                }
             }
             resultText.setText(describe(route));
         });
@@ -184,6 +194,9 @@ public class RouteFragment extends Fragment {
     @Override
     public void onDestroyView() {
         if (mapView != null) {
+            // Remember where the user left the map, for when they come back.
+            viewModel.saveCamera(mapView.getMapCenter().getLatitude(),
+                    mapView.getMapCenter().getLongitude(), mapView.getZoomLevelDouble());
             mapView.onDetach();
             mapView = null;
         }
