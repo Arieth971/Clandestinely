@@ -14,6 +14,7 @@ import org.osmdroid.util.BoundingBox;
 import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.MapView;
 import org.osmdroid.views.overlay.CopyrightOverlay;
+import org.osmdroid.views.overlay.FolderOverlay;
 import org.osmdroid.views.overlay.Marker;
 import org.osmdroid.views.overlay.Overlay;
 import org.osmdroid.views.overlay.Polyline;
@@ -21,13 +22,13 @@ import org.osmdroid.views.overlay.infowindow.InfoWindow;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 
 /**
  * Draws the campus graph on an osmdroid map: a line for every path and a pin for every place.
  * Roofed paths are blue, stairs are orange, everything else is grey.
- * The chosen route (Week 6) is drawn on top as a thick navy line.
+ * The chosen route (Week 6) is drawn as a thick navy line in its own layer, which sits above the
+ * paths and below the place pins (and Intan's hazard pins), whatever else gets added to the map.
  * If we ever change map library, this class and RouteFragment's map setup are all that change.
  */
 public final class CampusMapRenderer {
@@ -37,7 +38,9 @@ public final class CampusMapRenderer {
     private static final int COLOR_STAIRS = Color.argb(230, 245, 124, 0);
     private static final int COLOR_ROUTE = Color.rgb(16, 40, 66);          // navy_deep from the team theme
     private static final int COLOR_ROUTE_BORDER = Color.WHITE;
-    private static final String ROUTE_LINE_ID = "m4-route";
+    private static final String ROUTE_LAYER_NAME = "m4-route-layer";
+    /** Space left around the route when zooming to it, in pixels. */
+    private static final int ROUTE_PADDING_PX = 120;
 
     private CampusMapRenderer() { }
 
@@ -52,6 +55,11 @@ public final class CampusMapRenderer {
             line.setTitle(edge.getId());
             map.getOverlays().add(line);
         }
+
+        // The route's own layer: above the paths, below the pins. showRoute() only empties and refills it.
+        FolderOverlay routeLayer = new FolderOverlay();
+        routeLayer.setName(ROUTE_LAYER_NAME);
+        map.getOverlays().add(routeLayer);
 
         String notVerified = map.getContext().getString(R.string.route_not_verified);
         for (Node place : graph.getPlaces()) {
@@ -70,42 +78,38 @@ public final class CampusMapRenderer {
     }
 
     /**
-     * Draws the chosen route as a thick navy line with a white border on top of the campus paths,
-     * and zooms the map so the whole route fits. Passing null (or an empty route) just removes
-     * the previous route line.
+     * Draws the chosen route as a thick navy line with a white border in the route layer.
+     * Passing null (or an empty route) just clears the layer. It then zooms so the whole route fits.
      */
     public static void showRoute(MapView map, CampusGraph graph, Route route) {
-        // 1. Remove the previous route line, if there is one.
-        Iterator<Overlay> overlays = map.getOverlays().iterator();
-        while (overlays.hasNext()) {
-            Overlay overlay = overlays.next();
-            if (overlay instanceof Polyline && ROUTE_LINE_ID.equals(((Polyline) overlay).getId())) {
-                overlays.remove();
+        FolderOverlay layer = routeLayer(map);
+        layer.getItems().clear();
+        if (route != null && !route.getEdges().isEmpty()) {
+            List<GeoPoint> points = pointsOf(route, graph);
+            layer.add(routeLine(map, points, COLOR_ROUTE_BORDER, 16f));   // wide white line underneath
+            layer.add(routeLine(map, points, COLOR_ROUTE, 10f));          // navy line on top
+            map.zoomToBoundingBox(BoundingBox.fromGeoPoints(points), true, ROUTE_PADDING_PX);
+        }
+        map.invalidate();
+    }
+
+    /** The route layer made by draw(); if draw() hasn't run yet, one is added now. */
+    private static FolderOverlay routeLayer(MapView map) {
+        for (Overlay overlay : map.getOverlays()) {
+            if (overlay instanceof FolderOverlay
+                    && ROUTE_LAYER_NAME.equals(((FolderOverlay) overlay).getName())) {
+                return (FolderOverlay) overlay;
             }
         }
-        if (route == null || route.getEdges().isEmpty()) {
-            map.invalidate();
-            return;
-        }
-
-        // 2. Draw the new one: a wide white line underneath, then the navy line on top.
-        List<GeoPoint> points = pointsOf(route, graph);
-        Polyline border = routeLine(map, points, COLOR_ROUTE_BORDER, 16f);
-        Polyline line = routeLine(map, points, COLOR_ROUTE, 10f);
-        // Put it above the grey paths but below the place pins, so the pins stay tappable.
-        int position = Math.min(graph.getEdges().size(), map.getOverlays().size());
-        map.getOverlays().add(position, border);
-        map.getOverlays().add(position + 1, line);
-
-        // 3. Zoom so the whole route is on screen (120 px of space around it).
-        map.zoomToBoundingBox(BoundingBox.fromGeoPoints(points), true, 120);
-        map.invalidate();
+        FolderOverlay layer = new FolderOverlay();
+        layer.setName(ROUTE_LAYER_NAME);
+        map.getOverlays().add(layer);
+        return layer;
     }
 
     private static Polyline routeLine(MapView map, List<GeoPoint> points, int color, float width) {
         Polyline line = new Polyline(map);
         line.setPoints(points);
-        line.setId(ROUTE_LINE_ID);
         line.getOutlinePaint().setColor(color);
         line.getOutlinePaint().setStrokeWidth(width);
         line.getOutlinePaint().setStrokeCap(Paint.Cap.ROUND);
