@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/navy_deep"
+    android:background="@color/bg_main"
     android:orientation="vertical"
     android:padding="20dp">
 
@@ -10,7 +10,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/profile_title"
-        android:textColor="@color/mist_blue"
+        android:textColor="@color/text_main"
         android:textSize="28sp" />
 
     <ImageView
@@ -34,7 +34,7 @@
         android:gravity="center_vertical"
         android:paddingHorizontal="16dp"
         android:text="@string/profile_saved_locations"
-        android:textColor="@color/mist_blue"
+        android:textColor="@color/text_main"
         android:textSize="18sp" />
 
     <TextView
@@ -49,7 +49,7 @@
         android:gravity="center_vertical"
         android:paddingHorizontal="16dp"
         android:text="@string/profile_language"
-        android:textColor="@color/mist_blue"
+        android:textColor="@color/text_main"
         android:textSize="18sp" />
 
     <TextView
@@ -64,7 +64,7 @@
         android:gravity="center_vertical"
         android:paddingHorizontal="16dp"
         android:text="@string/profile_accessibility"
-        android:textColor="@color/mist_blue"
+        android:textColor="@color/text_main"
         android:textSize="18sp" />
 
     <TextView
@@ -78,7 +78,7 @@
         android:gravity="center_vertical"
         android:paddingHorizontal="16dp"
         android:text="@string/profile_health"
-        android:textColor="@color/mist_blue"
+        android:textColor="@color/text_main"
         android:textSize="18sp"
         android:textStyle="bold"/>
 
@@ -96,7 +96,7 @@
         android:focusable="true"
         android:gravity="center"
         android:text="@string/profile_sign_out"
-        android:textColor="@color/navy_deep"
+        android:textColor="@color/button_text"
         android:textSize="20sp" />
 
 </LinearLayout>

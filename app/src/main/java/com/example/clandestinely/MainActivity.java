@@ -1,5 +1,6 @@
 package com.example.clandestinely;
 
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.util.Log;
 
@@ -31,6 +32,10 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        float textScale = getSharedPreferences("settings", MODE_PRIVATE).getFloat("text_scale", 0.9f);
+        Configuration config = new Configuration(getResources().getConfiguration());
+        config.fontScale = textScale;
+        getResources().updateConfiguration(config, getResources().getDisplayMetrics());
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.bottom_nav), (v, insets) -> insets);

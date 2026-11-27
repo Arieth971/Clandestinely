@@ -21,6 +21,7 @@ public class ProfileFragment extends Fragment {
         view.findViewById(R.id.rowSavedLocations).setOnClickListener(v -> open(new SavedLocationsFragment()));
         view.findViewById(R.id.rowLanguage).setOnClickListener(v -> open(new LanguageFragment()));
         view.findViewById(R.id.rowHealth).setOnClickListener(v -> open(new HealthSensitivitiesFragment()));
+        view.findViewById(R.id.rowAccessibility).setOnClickListener(v -> open(new AccessibilityFragment()));
     }
 
     private void open(Fragment fragment) {

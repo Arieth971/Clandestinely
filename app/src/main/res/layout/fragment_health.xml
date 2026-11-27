@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/navy_deep"
+    android:background="@color/bg_main"
     android:orientation="vertical"
     android:padding="20dp">
 
@@ -15,7 +15,7 @@
         android:focusable="true"
         android:padding="4dp"
         android:text="‹  Health Sensitivities"
-        android:textColor="@color/mist_blue"
+        android:textColor="@color/text_main"
         android:textSize="26sp" />
 
     <TextView
@@ -23,7 +23,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="20dp"
         android:text="We use this to tailor your weather alerts."
-        android:textColor="@color/mist_blue"
+        android:textColor="@color/text_main"
         android:textSize="14sp" />
 
     <LinearLayout
@@ -43,14 +43,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Heat sensitivity"
-            android:textColor="@color/mist_blue"
+            android:textColor="@color/text_main"
             android:textSize="18sp" />
 
         <CheckBox
             android:id="@+id/checkHeat"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:buttonTint="@color/sand_yellow"
+            android:buttonTint="@color/accent"
             android:clickable="false"
             android:focusable="false" />
     </LinearLayout>
@@ -72,14 +72,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Asthma / breathing"
-            android:textColor="@color/mist_blue"
+            android:textColor="@color/text_main"
             android:textSize="18sp" />
 
         <CheckBox
             android:id="@+id/checkBreathing"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:buttonTint="@color/sand_yellow"
+            android:buttonTint="@color/accent"
             android:clickable="false"
             android:focusable="false" />
     </LinearLayout>
@@ -101,14 +101,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Allergies (pollen, dust)"
-            android:textColor="@color/mist_blue"
+            android:textColor="@color/text_main"
             android:textSize="18sp" />
 
         <CheckBox
             android:id="@+id/checkAllergy"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:buttonTint="@color/sand_yellow"
+            android:buttonTint="@color/accent"
             android:clickable="false"
             android:focusable="false" />
     </LinearLayout>
@@ -129,14 +129,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="UV / sun sensitivity"
-            android:textColor="@color/mist_blue"
+            android:textColor="@color/text_main"
             android:textSize="18sp" />
 
         <CheckBox
             android:id="@+id/checkUv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:buttonTint="@color/sand_yellow"
+            android:buttonTint="@color/accent"
             android:clickable="false"
             android:focusable="false" />
     </LinearLayout>

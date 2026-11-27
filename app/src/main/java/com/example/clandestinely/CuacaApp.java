@@ -2,6 +2,7 @@ package com.example.clandestinely;
 import android.app.Application;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.os.Build;
 
@@ -19,6 +20,12 @@ public class CuacaApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        SharedPreferences prefs = getSharedPreferences("settings", MODE_PRIVATE);
+        String theme = prefs.getString("theme", "dark");
+        AppCompatDelegate.setDefaultNightMode(
+                theme.equals("light")
+                        ? AppCompatDelegate.MODE_NIGHT_NO
+                        : AppCompatDelegate.MODE_NIGHT_YES);
         String lang = getSharedPreferences("settings", MODE_PRIVATE).getString("language", "en");
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang));
         ThemeHelper.apply(this);

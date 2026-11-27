@@ -17,7 +17,7 @@
         android:layout_weight="1"
         android:ellipsize="end"
         android:maxLines="1"
-        android:textColor="@color/mist_blue"
+        android:textColor="@color/text_main"
         android:textSize="18sp" />
 
     <ImageView
@@ -27,7 +27,7 @@
         android:background="?attr/selectableItemBackgroundBorderless"
         android:padding="8dp"
         android:src="@drawable/ic_edit"
-        app:tint="@color/mist_blue" />
+        app:tint="@color/accent" />
 
     <ImageView
         android:id="@+id/btnDelete"
@@ -36,6 +36,6 @@
         android:background="?attr/selectableItemBackgroundBorderless"
         android:padding="8dp"
         android:src="@drawable/ic_delete"
-        app:tint="@color/mist_blue" />
+        app:tint="@color/accent" />
 
 </LinearLayout>

@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/navy_deep"
+    android:background="@color/bg_main"
     android:orientation="vertical"
     android:padding="20dp">
 
@@ -15,7 +15,7 @@
         android:focusable="true"
         android:padding="4dp"
         android:text="‹  Saved Locations"
-        android:textColor="@color/mist_blue"
+        android:textColor="@color/text_main"
         android:textSize="26sp" />
 
     <TextView
@@ -24,7 +24,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
         android:text="No saved locations yet. Tap + to add one."
-        android:textColor="@color/mist_blue"
+        android:textColor="@color/accent"
         android:textSize="16sp"
         android:visibility="gone" />
 
@@ -54,7 +54,7 @@
                 android:foreground="?attr/selectableItemBackground"
                 android:gravity="center"
                 android:text="+"
-                android:textColor="@color/sand_yellow"
+                android:textColor="@color/accent"
                 android:textSize="28sp" />
         </LinearLayout>
     </ScrollView>
