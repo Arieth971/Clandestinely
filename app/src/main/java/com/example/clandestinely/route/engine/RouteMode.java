@@ -20,10 +20,15 @@ public enum RouteMode {
     DRIEST(new RouteWeights(3, 0, 0, 0));
 
     private final RouteWeights weights;
+    private final EdgeCost cost;
 
     RouteMode(RouteWeights weights) {
         this.weights = weights;
+        this.cost = new WeightedCost(weights);
     }
 
     public RouteWeights getWeights() { return weights; }
+
+    /** The cost rule the RouteFinder uses for this mode. */
+    public EdgeCost cost() { return cost; }
 }
