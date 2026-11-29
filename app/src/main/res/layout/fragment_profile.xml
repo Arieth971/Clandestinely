@@ -79,8 +79,7 @@
         android:paddingHorizontal="16dp"
         android:text="@string/profile_health"
         android:textColor="@color/text_main"
-        android:textSize="18sp"
-        android:textStyle="bold"/>
+        android:textSize="18sp" />
 
     <View
         android:layout_width="match_parent"

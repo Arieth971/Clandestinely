@@ -14,7 +14,7 @@
         android:clickable="true"
         android:focusable="true"
         android:padding="4dp"
-        android:text="‹  Health Sensitivities"
+        android:text="@string/health_title"
         android:textColor="@color/text_main"
         android:textSize="26sp" />
 
@@ -22,7 +22,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="20dp"
-        android:text="We use this to tailor your weather alerts."
+        android:text="@string/health_subtitle"
         android:textColor="@color/text_main"
         android:textSize="14sp" />
 
@@ -42,7 +42,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Heat sensitivity"
+            android:text="@string/health_row_heat"
             android:textColor="@color/text_main"
             android:textSize="18sp" />
 
@@ -71,7 +71,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Asthma / breathing"
+            android:text="@string/health_row_breathing"
             android:textColor="@color/text_main"
             android:textSize="18sp" />
 
@@ -100,7 +100,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Allergies (pollen, dust)"
+            android:text="@string/health_row_allergy"
             android:textColor="@color/text_main"
             android:textSize="18sp" />
 
@@ -128,7 +128,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="UV / sun sensitivity"
+            android:text=	"@string/health_row_uv"
             android:textColor="@color/text_main"
             android:textSize="18sp" />
 

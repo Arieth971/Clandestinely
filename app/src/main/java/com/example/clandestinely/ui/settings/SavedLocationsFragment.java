@@ -64,7 +64,7 @@ public class SavedLocationsFragment extends Fragment {
 
             // TEMPORARY: the edit screen comes in the next step.
             row.findViewById(R.id.btnEdit).setOnClickListener(v ->
-                    Toast.makeText(requireContext(), "Edit screen coming next", Toast.LENGTH_SHORT).show());
+                    Toast.makeText(requireContext(), "Edit screen coming soon?", Toast.LENGTH_SHORT).show());
 
             row.findViewById(R.id.btnDelete).setOnClickListener(v -> confirmDelete(loc));
             listContainer.addView(row);
@@ -73,9 +73,10 @@ public class SavedLocationsFragment extends Fragment {
 
     private void confirmDelete(SavedLocation loc) {
         new AlertDialog.Builder(requireContext())
-                .setMessage("Delete \"" + loc.name + "\"?")
-                .setNegativeButton("No", null)
-                .setPositiveButton("Yes", (dialog, which) -> {
+                .setTitle(R.string.saved_delete_title)
+                .setMessage(getString(R.string.saved_delete_message, loc.name))
+                .setNegativeButton(R.string.saved_delete_cancel, null)
+                .setPositiveButton(R.string.saved_delete_confirm, (dialog, which) -> {
                     locations.remove(loc);
                     SavedLocationStore.save(requireContext(), locations);
                     render();

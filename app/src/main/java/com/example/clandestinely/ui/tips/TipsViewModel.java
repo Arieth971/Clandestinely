@@ -103,6 +103,9 @@ public class TipsViewModel extends AndroidViewModel {
 
     /** Picks the tips again. Call it when a screen is shown, since the time of day may have changed. */
     public void refresh() {
+        language = getApplication()
+                .getSharedPreferences("settings", android.content.Context.MODE_PRIVATE)
+                .getString("language", "en");
         long now = System.currentTimeMillis();
         String slot = TipCacheKey.timeSlotAt(now);
         long hour = now / HazardExpiry.HOUR_MS;

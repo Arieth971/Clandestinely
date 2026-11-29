@@ -14,7 +14,7 @@
         android:clickable="true"
         android:focusable="true"
         android:padding="4dp"
-        android:text="‹  Saved Locations"
+        android:text="@string/saved_title"
         android:textColor="@color/text_main"
         android:textSize="26sp" />
 
@@ -23,7 +23,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        android:text="No saved locations yet. Tap + to add one."
+        android:text="@string/saved_empty"
         android:textColor="@color/accent"
         android:textSize="16sp"
         android:visibility="gone" />

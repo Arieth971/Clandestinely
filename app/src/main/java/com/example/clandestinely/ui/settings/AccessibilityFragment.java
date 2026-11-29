@@ -37,8 +37,7 @@ public class AccessibilityFragment extends Fragment {
 
         // ---- Text size ----
         LinearLayout sizeBox = view.findViewById(R.id.sizeContainer);
-        String[] sizeNames = {"Small", "Medium", "Large"};
-        float[] scales = {0.8f, 0.9f, 1.2f};
+        String[] sizeNames = {getString(R.string.size_small), getString(R.string.size_medium), getString(R.string.size_large)};        float[] scales = {0.8f, 0.9f, 1.2f};
         int[] previewDp = {14, 16, 22};   // dp, so each option shows its own size
         float currentScale = prefs.getFloat(KEY_SCALE, 0.9f);
 
@@ -55,8 +54,7 @@ public class AccessibilityFragment extends Fragment {
 
         // ---- Theme ----
         LinearLayout themeBox = view.findViewById(R.id.themeContainer);
-        String[] themeNames = {"Dark", "Light"};
-        String[] themeCodes = {"dark", "light"};
+        String[] themeNames = {getString(R.string.theme_dark), getString(R.string.theme_light)};        String[] themeCodes = {"dark", "light"};
         String currentTheme = prefs.getString(KEY_THEME, "dark");
 
         for (int i = 0; i < themeNames.length; i++) {

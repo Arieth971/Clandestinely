@@ -50,12 +50,12 @@ public class TipCardFragment extends Fragment {
             stateText.setText(WeatherStateLabels.join(requireContext(), s.states));
             if (s.aiTip != null) {                      // Week 7: smart tip from Gemini / tips_cache
                 tipText.setText(s.aiTip.text);
-                sourceText.setText(R.string.tips_source_ai);
+                sourceText.setText(getString(R.string.tips_source_ai));
             } else {                                    // fallback: rule-based tip
                 tipText.setText(s.topTips.isEmpty()
                         ? getString(R.string.tips_none)
                         : s.topTips.get(0).text(s.language));
-                sourceText.setText(R.string.tips_source_rule);
+                sourceText.setText(getString(R.string.tips_source_rule));
             }
         });
     }
