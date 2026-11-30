@@ -131,6 +131,8 @@
     <string name="report_need_location">Ketik \"Guna lokasi semasa saya\" dahulu</string>
 
     <!-- M6 Profile screen -->
+    <string name="profile_guest">Tetamu</string>
+    <string name="profile_guest_hint">Log masuk untuk menyimpan tetapan anda</string>
     <string name="profile_title">Profil</string>
     <string name="profile_saved_locations">Lokasi Tersimpan</string>
     <string name="profile_language">Bahasa</string>

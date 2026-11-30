@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_main"
@@ -13,14 +14,44 @@
         android:textColor="@color/text_main"
         android:textSize="28sp" />
 
-    <ImageView
-        android:id="@+id/imgAvatar"
+    <FrameLayout
         android:layout_width="96dp"
         android:layout_height="96dp"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="24dp"
+        android:background="@drawable/bg_avatar_circle">
+
+        <TextView
+            android:id="@+id/tvAvatarInitial"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textColor="@color/button_text"
+            android:textSize="44sp"
+            tools:text="I" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/text_main"
+        android:textSize="22sp"
+        tools:text="Name" />
+
+    <TextView
+        android:id="@+id/tvEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="2dp"
         android:layout_marginBottom="24dp"
-        android:background="@drawable/bg_profile_row" />
+        android:alpha="0.7"
+        android:textColor="@color/text_main"
+        android:textSize="14sp"
+        tools:text="name@email.com" />
 
     <TextView
         android:id="@+id/rowSavedLocations"

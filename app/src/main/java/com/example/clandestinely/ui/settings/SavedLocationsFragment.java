@@ -13,6 +13,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.example.clandestinely.R;
+import com.example.clandestinely.ui.PlacePicker;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,13 +38,23 @@ public class SavedLocationsFragment extends Fragment {
         view.findViewById(R.id.btnBack).setOnClickListener(v ->
                 requireActivity().getOnBackPressedDispatcher().onBackPressed());
 
-        // TEMPORARY: adds a test location so you can try the list and delete.
-        // We replace this with the map screen in the next step.
-        view.findViewById(R.id.rowAdd).setOnClickListener(v -> {
-            locations.add(new SavedLocation("Test location " + (locations.size() + 1), 3.1209, 101.6538));
-            SavedLocationStore.save(requireContext(), locations);
-            render();
-        });
+        view.findViewById(R.id.rowAdd).setOnClickListener(v ->
+                PlacePicker.show(this, picked -> {
+                    // Don't add the same place twice
+                    for (SavedLocation existing : locations) {
+                        boolean sameId = existing.id != null && existing.id.equals(picked.id);
+                        boolean sameName = existing.name.equals(picked.name);
+                        if (sameId || sameName) {
+                            Toast.makeText(requireContext(),
+                                    "Already saved", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                    }
+                    locations.add(picked);
+                    SavedLocationStore.save(requireContext(), locations);
+                    render();
+                })
+        );
     }
 
     @Override

@@ -22,8 +22,13 @@ public class SavedLocationStore {
             JSONArray array = new JSONArray(json);
             for (int i = 0; i < array.length(); i++) {
                 JSONObject o = array.getJSONObject(i);
+                String id = o.optString("id", "");
+                if (id.isEmpty()) id = null;
                 list.add(new SavedLocation(
-                        o.getString("name"), o.getDouble("lat"), o.getDouble("lng")));
+                        id,
+                        o.getString("name"),
+                        o.getDouble("lat"),
+                        o.getDouble("lng")));
             }
         } catch (JSONException e) {
             // Bad data: just return whatever we managed to read.
@@ -39,6 +44,7 @@ public class SavedLocationStore {
                 o.put("name", s.name);
                 o.put("lat", s.lat);
                 o.put("lng", s.lng);
+                o.put("id", s.id == null ? "" : s.id);
                 array.put(o);
             }
         } catch (JSONException e) {

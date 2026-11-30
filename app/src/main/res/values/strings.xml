@@ -82,6 +82,8 @@
     </string-array>
 
     <!-- M6 Profile screen -->
+    <string name="profile_guest">Guest</string>
+    <string name="profile_guest_hint">Sign in to save your settings</string>
     <string name="profile_title">Profile</string>
     <string name="profile_saved_locations">Saved Locations</string>
     <string name="profile_language">Language</string>

@@ -32,32 +32,42 @@
             android:backgroundTint="@color/bg_main"
             android:padding="12dp">
 
+            <!-- Tab: daily view. -->
             <Button
+                app:layout_constraintTop_toBottomOf="@id/TVForecastLocation"
+                android:layout_marginTop="16dp"
                 android:id="@+id/buttonDaily"
-                android:layout_width="175dp"
-                android:layout_height="49dp"
-                android:layout_marginTop="32dp"
-                android:padding="0dp"
-                android:text="@string/forecast_daily"
-                android:textSize="20sp"
-                android:backgroundTint="@color/bg_panel"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@android:color/transparent"
+                android:text="Daily Forecast"
                 android:textColor="@color/text_main"
+                android:textAllCaps="false"
+                android:textSize="20sp"
+                android:alpha="0.5"
+                app:layout_constraintStart_toEndOf="@id/buttonHourly"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/TVForecastLocation" />
+                app:layout_constraintHorizontal_weight="1" />
 
+            <!-- Tab: hourly view. -->
             <Button
+                app:layout_constraintTop_toBottomOf="@id/TVForecastLocation"
+                android:layout_marginTop="16dp"
                 android:id="@+id/buttonHourly"
-                android:layout_width="175dp"
-                android:layout_height="49dp"
-                android:layout_marginStart="4dp"
-                android:layout_marginTop="32dp"
-                android:padding="0dp"
-                android:text="@string/forecast_hourly"
-                android:textSize="20sp"
-                android:backgroundTint="@color/bg_panel"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@android:color/transparent"
+                android:text="Hourly Forecast"
                 android:textColor="@color/text_main"
+                android:textAllCaps="false"
+                android:textSize="20sp"
+                android:alpha="1.0"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/TVForecastLocation" />
+                app:layout_constraintEnd_toStartOf="@id/buttonDaily"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                app:layout_constraintHorizontal_weight="1" />
 
             <TextView
                 android:id="@+id/TVForecastLocation"
@@ -72,9 +82,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Tab: hourly view. -->
-
-            <!-- Tab: daily view. -->
 
             <!-- Forecast row: scrolls sideways, one column per hour. -->
             <com.google.android.material.card.MaterialCardView

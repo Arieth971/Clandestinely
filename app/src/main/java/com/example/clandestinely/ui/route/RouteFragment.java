@@ -13,6 +13,8 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.clandestinely.R;
 import com.example.clandestinely.data.repository.HazardRepository;
 import com.example.clandestinely.ui.report.HazardMarkerManager;
+import com.example.clandestinely.ui.report.ReportHazardFragment;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import org.osmdroid.config.Configuration;
 import org.osmdroid.config.IConfigurationProvider;
@@ -67,6 +69,11 @@ public class RouteFragment extends Fragment {
         mapView.getController().setZoom(START_ZOOM);
         mapView.getController().setCenter(UM_CENTRE);
         hazardMarkers = new HazardMarkerManager(requireContext(), mapView, new HazardRepository());
+
+        view.findViewById(R.id.route_add_hazard).setOnClickListener(v -> {
+            BottomNavigationView nav = requireActivity().findViewById(R.id.bottom_nav);
+            nav.setSelectedItemId(R.id.nav_report);
+        });
 
         RouteViewModel viewModel = new ViewModelProvider(this).get(RouteViewModel.class);
 
