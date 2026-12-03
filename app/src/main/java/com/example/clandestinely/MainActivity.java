@@ -11,6 +11,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import com.example.clandestinely.ui.theme.TextSizeHelper;
 import com.example.clandestinely.ui.report.ReportHazardFragment;
@@ -19,7 +20,7 @@ import com.example.clandestinely.data.repository.UserRepository;
 import com.example.clandestinely.ui.forecast.ForecastFragment;
 import com.example.clandestinely.ui.home.HomeFragment;
 import com.example.clandestinely.ui.route.RouteFragment;
-import com.example.clandestinely.ui.settings.SettingsFragment;
+import com.example.clandestinely.ui.settings.ProfileFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -78,6 +79,7 @@ public class MainActivity extends AppCompatActivity {
         bottomNav.setOnItemSelectedListener(item -> {
             bottomNav.getMenu().setGroupCheckable(0, true, true);
             int id = item.getItemId();
+            getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
             Fragment fragment;
             if (id == R.id.nav_forecast) {
                 fragment = new ForecastFragment();
@@ -86,7 +88,7 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.nav_report) {
                 fragment = ReportHazardFragment.newInstance();
             } else {
-                fragment = SettingsFragment.newInstance();   // M6 Settings
+                fragment = new ProfileFragment();   // M6 Profile
             }
             getSupportFragmentManager()
                     .beginTransaction()
@@ -99,6 +101,10 @@ public class MainActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
+                if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+                    getSupportFragmentManager().popBackStack();
+                    return;
+                }
                 Fragment current = getSupportFragmentManager()
                         .findFragmentById(R.id.fragment_container);
                 if (current instanceof HomeFragment) {
