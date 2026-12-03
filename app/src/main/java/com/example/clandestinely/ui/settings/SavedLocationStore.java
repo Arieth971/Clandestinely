@@ -53,4 +53,9 @@ public class SavedLocationStore {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit().putString(KEY, array.toString()).apply();
     }
+
+    /** Removes all saved locations (e.g. on sign-out, so the next user doesn't see them). */
+    public static void clear(Context context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY).apply();
+    }
 }

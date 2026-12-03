@@ -22,6 +22,7 @@ import com.example.clandestinely.tips.RuleTipLoader;
 import com.example.clandestinely.tips.ai.AiTipPrompt;
 import com.example.clandestinely.tips.ai.AiTipRepository;
 import com.example.clandestinely.tips.ai.TipRequest;
+import com.example.clandestinely.ui.theme.LanguageHelper;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -37,7 +38,7 @@ import java.util.Locale;
  *
  * Inputs, all filled in automatically:
  * - weather states and numbers: from CurrentWeatherStates (M1 updates it)
- * - sensitivities and language: from the user's profile (users/{uid})
+ * - sensitivities: from the user's profile (users/{uid}); language: the app language setting
  * - time: from the phone's clock (Malaysia time)
  *
  * Rule-based tips are shown straight away. The smart tip (tips_cache → Gemini) is added when it
@@ -103,9 +104,7 @@ public class TipsViewModel extends AndroidViewModel {
 
     /** Picks the tips again. Call it when a screen is shown, since the time of day may have changed. */
     public void refresh() {
-        language = getApplication()
-                .getSharedPreferences("settings", android.content.Context.MODE_PRIVATE)
-                .getString("language", "en");
+        language = LanguageHelper.get();   // tips follow the app language (Profile > Language)
         long now = System.currentTimeMillis();
         String slot = TipCacheKey.timeSlotAt(now);
         long hour = now / HazardExpiry.HOUR_MS;
@@ -140,7 +139,7 @@ public class TipsViewModel extends AndroidViewModel {
                 guest, preview);
     }
 
-    /** Reads sensitivities and language from the profile. Guests or offline: tips for everyone, English. */
+    /** Reads sensitivities from the profile. Guests or offline: tips for everyone. */
     private void loadProfile() {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) {
@@ -154,9 +153,6 @@ public class TipsViewModel extends AndroidViewModel {
                 UserProfile profile = task.getResult();
                 Health health = profile.getHealth();
                 if (health != null) sensitivities = TipCacheKey.sensitivitiesOf(health);
-                if (profile.getSettings() != null && profile.getSettings().getLanguage() != null) {
-                    language = profile.getSettings().getLanguage();
-                }
             }
             profileLoaded = true;
             refresh();

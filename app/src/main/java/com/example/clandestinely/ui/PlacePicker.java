@@ -1,6 +1,8 @@
 package com.example.clandestinely.ui;
 
 import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.ViewGroup;
@@ -21,9 +23,16 @@ import com.example.clandestinely.ui.settings.SavedLocation;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class PlacePicker {
+
+    /** One background thread for loading the places, reused on every tap. */
+    private static final ExecutorService LOADER = Executors.newSingleThreadExecutor();
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    /** The sorted places, kept after the first load: campus_graph.json is big and doesn't change. */
+    private static volatile List<Node> cachedPlaces;
 
     public interface OnPicked {
         void onPicked(SavedLocation location);
@@ -31,22 +40,33 @@ public class PlacePicker {
 
     /** Loads the campus places (off the main thread) and shows a searchable list. */
     public static void show(Fragment fragment, OnPicked callback) {
+        if (cachedPlaces != null) {
+            showDialog(fragment, cachedPlaces, callback);
+            return;
+        }
         Context context = fragment.requireContext().getApplicationContext();
 
-        Executors.newSingleThreadExecutor().execute(() -> {
+        LOADER.execute(() -> {
+            List<Node> places;
             try {
                 CampusGraph graph = new GraphRepository(context).load();
-                List<Node> places = new ArrayList<>(graph.getPlaces());
+                places = new ArrayList<>(graph.getPlaces());
                 Collections.sort(places, (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
-
-                if (!fragment.isAdded()) return;
-                fragment.requireActivity().runOnUiThread(() -> showDialog(fragment, places, callback));
+                cachedPlaces = Collections.unmodifiableList(places);
             } catch (Exception e) {
-                if (!fragment.isAdded()) return;
-                fragment.requireActivity().runOnUiThread(() ->
-                        Toast.makeText(fragment.requireContext(),
-                                "Could not load campus places", Toast.LENGTH_SHORT).show());
+                places = null;
             }
+            final List<Node> result = places;
+            MAIN.post(() -> {
+                // Checked here on the main thread: the user may have left the screen while it loaded.
+                if (!fragment.isAdded()) return;
+                if (result == null) {
+                    Toast.makeText(fragment.requireContext(),
+                            "Could not load campus places", Toast.LENGTH_SHORT).show();
+                } else {
+                    showDialog(fragment, result, callback);
+                }
+            });
         });
     }
 

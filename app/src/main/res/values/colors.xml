@@ -18,7 +18,5 @@
     <color name="accent">#274568</color>
     <color name="button_bg">#102842</color>
     <color name="button_text">#EAE0A9</color>
-    <color name="tips_bg">#102842</color>
-    <color name="tips_text">#EAE0A9</color>
 
 </resources>

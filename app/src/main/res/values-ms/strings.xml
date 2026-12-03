@@ -146,8 +146,9 @@
     <string name="sensitivity_mobility">Mobiliti terhad</string>
     <string name="acc_title">‹ Tetapan Kebolehcapaian</string>
     <string name="acc_text_size">Saiz teks</string>
-    <string name="size_small">Kecil</string>
-    <string name="size_medium">Sederhana</string>
+    <string name="profile_alerts">Amaran Cuaca</string>
+    <string name="alerts_title_back">‹ Amaran Cuaca</string>
+    <string name="size_normal">Biasa</string>
     <string name="size_large">Besar</string>
     <string name="acc_theme">Tema</string>
     <string name="theme_dark">Gelap</string>
@@ -167,7 +168,6 @@
     <string name="health_subtitle">Kami gunakan ini untuk menyesuaikan amaran cuaca anda.</string>
     <string name="health_row_heat">Sensitif kepada haba</string>
     <string name="health_row_breathing">Asma / pernafasan</string>
-    <string name="health_row_allergy">Alahan (debunga, habuk)</string>
     <string name="health_row_uv">Sensitif kepada UV / matahari</string>
 
     <!-- M7 Emergency Info -->

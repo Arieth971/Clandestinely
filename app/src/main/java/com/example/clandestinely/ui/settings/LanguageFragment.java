@@ -1,9 +1,5 @@
 package com.example.clandestinely.ui.settings;
 
-import static androidx.core.content.ContentProviderCompat.requireContext;
-
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -11,16 +7,13 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatDelegate;
-import androidx.core.os.LocaleListCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.clandestinely.R;
+import com.example.clandestinely.ui.theme.LanguageHelper;
 
+/** M6 (FR6.3): app language, through LanguageHelper. */
 public class LanguageFragment extends Fragment {
-
-    private static final String PREFS = "settings";
-    private static final String KEY_LANGUAGE = "language";
 
     private TextView tickEnglish;
     private TextView tickMalay;
@@ -34,8 +27,7 @@ public class LanguageFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        SharedPreferences prefs = requireContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        current = prefs.getString(KEY_LANGUAGE, "en");
+        current = LanguageHelper.get();
 
         tickEnglish = view.findViewById(R.id.tickEnglish);
         tickMalay = view.findViewById(R.id.tickMalay);
@@ -64,12 +56,9 @@ public class LanguageFragment extends Fragment {
                 .setMessage(getString(R.string.language_change_confirm, oldName, newName))
                 .setNegativeButton(R.string.dialog_no, null)
                 .setPositiveButton(R.string.dialog_yes, (dialog, which) -> {
-                    requireContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                            .edit().putString(KEY_LANGUAGE, newCode).apply();
                     current = newCode;
                     showTick();
-                    AppCompatDelegate.setApplicationLocales(
-                            LocaleListCompat.forLanguageTags(newCode));
+                    LanguageHelper.set(newCode);   // the screen reloads in the new language
                 })
                 .show();
     }

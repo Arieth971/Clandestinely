@@ -13,7 +13,6 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.clandestinely.R;
 import com.example.clandestinely.data.repository.HazardRepository;
 import com.example.clandestinely.ui.report.HazardMarkerManager;
-import com.example.clandestinely.ui.report.ReportHazardFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import org.osmdroid.config.Configuration;
