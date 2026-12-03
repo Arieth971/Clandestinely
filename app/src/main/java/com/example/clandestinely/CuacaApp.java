@@ -2,47 +2,19 @@ package com.example.clandestinely;
 import android.app.Application;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
 import android.os.Build;
-
-import androidx.appcompat.app.AppCompatDelegate;
-import androidx.core.os.LocaleListCompat;
 
 import com.example.clandestinely.alerts.AlertCheckWorker;
 import com.example.clandestinely.alerts.AlertNotifier;
 import com.example.clandestinely.ui.theme.ThemeHelper;
-import com.google.firebase.appcheck.FirebaseAppCheck;
-import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory;
-import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory;
 
 public class CuacaApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        SharedPreferences prefs = getSharedPreferences("settings", MODE_PRIVATE);
-        String theme = prefs.getString("theme", "dark");
-        AppCompatDelegate.setDefaultNightMode(
-                theme.equals("light")
-                        ? AppCompatDelegate.MODE_NIGHT_NO
-                        : AppCompatDelegate.MODE_NIGHT_YES);
-        String lang = getSharedPreferences("settings", MODE_PRIVATE).getString("language", "en");
-        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang));
         ThemeHelper.apply(this);
         createAlertChannel();
-        setUpAppCheck();
-    }
-
-    /**
-     * M3: Firebase AI Logic (Gemini) only answers apps that pass App Check.
-     * Debug builds use a debug token (register it in the Firebase console, see the PR);
-     * release builds use Play Integrity.
-     */
-    private void setUpAppCheck() {
-        boolean debuggable = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
-        FirebaseAppCheck.getInstance().installAppCheckProviderFactory(debuggable
-                ? DebugAppCheckProviderFactory.getInstance()
-                : PlayIntegrityAppCheckProviderFactory.getInstance());
+        AppCheckSetup.install();   // M3: debug token in debug builds, Play Integrity in release (src/debug, src/release)
     }
 
     /** M2: Android 8+ only shows notifications that belong to a channel. Safe to call every launch. */

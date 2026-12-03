@@ -1,6 +1,6 @@
 package com.example.clandestinely;
 
-import android.content.res.Configuration;
+import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
 
@@ -13,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
+import com.example.clandestinely.ui.theme.TextSizeHelper;
 import com.example.clandestinely.ui.report.ReportHazardFragment;
 import com.example.clandestinely.alerts.AlertCheckWorker;
 import com.example.clandestinely.data.repository.UserRepository;
@@ -27,15 +28,18 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 public class MainActivity extends AppCompatActivity {
 
+    /** M6: applies the text size setting (normal / large) to this screen. */
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(TextSizeHelper.wrap(newBase));
+    }
+
+
     private static final String TAG = "MainActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        float textScale = getSharedPreferences("settings", MODE_PRIVATE).getFloat("text_scale", 0.9f);
-        Configuration config = new Configuration(getResources().getConfiguration());
-        config.fontScale = textScale;
-        getResources().updateConfiguration(config, getResources().getDisplayMetrics());
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.bottom_nav), (v, insets) -> insets);
@@ -84,7 +88,8 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.nav_report) {
                 fragment = ReportHazardFragment.newInstance();
             } else {
-                fragment = new ProfileFragment();            }
+                fragment = new ProfileFragment();   // M6 Profile
+            }
             getSupportFragmentManager()
                     .beginTransaction()
                     .replace(R.id.fragment_container, fragment)
