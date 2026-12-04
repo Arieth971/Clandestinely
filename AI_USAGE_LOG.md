@@ -19,7 +19,6 @@ UM AI policy Level 2 (limited use). One entry per AI-assisted session that produ
   - Get started opens sign-in, also with both permissions denied;
   - Back on the permissions page returns to the slides;
   - relaunching skips onboarding.
-- Changed by member: <fill in any changes you make after reviewing>
 
 ## 2026-11-08 — Zi Hao — M1 Weather (WeatherRepository, Home Screen)
 - Tool: Claude Code
@@ -54,4 +53,3 @@ UM AI policy Level 2 (limited use). One entry per AI-assisted session that produ
   - `tips/ai/AiTipRepository.java` and `docs/ai_tip_prompt_design.md`: timeout 10 s → 5 s.
 - Design decisions by Daniel/team: 5 s timeout (team NFR); shared debug key approach; classic Google button look; kept the dropdown fix on that one screen instead of changing theme colours used by other screens.
 - Verification: built with `./gradlew assembleDebug`; checked the APK is signed with the shared key. Tested on the emulator (API 37): Google sign-in opens Home; Back on Google's screen shows "Sign-in was cancelled." with no stuck spinner; rotating during sign-in still opens Home; sign out and sign back in; alert settings and health sensitivities save while signed in and survive a restart; dropdown selection readable.
-- Changed by member: <fill in any changes you make after reviewing>
