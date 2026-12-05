@@ -19,6 +19,7 @@ import com.example.clandestinely.ui.report.HazardMarkerManager;
 import com.example.clandestinely.route.model.CampusGraph;
 import com.example.clandestinely.route.model.Node;
 import com.example.clandestinely.route.model.Route;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 
 import org.osmdroid.config.Configuration;
@@ -82,6 +83,12 @@ public class RouteFragment extends Fragment {
         mapView.setMultiTouchControls(true);
         mapView.getZoomController().setVisibility(CustomZoomButtonsController.Visibility.NEVER);
         hazardMarkers = new HazardMarkerManager(requireContext(), mapView, new HazardRepository());
+
+        // Intan's "+" button opens the Report tab.
+        view.findViewById(R.id.route_add_hazard).setOnClickListener(v -> {
+            BottomNavigationView nav = requireActivity().findViewById(R.id.bottom_nav);
+            nav.setSelectedItemId(R.id.nav_report);
+        });
 
         // Shared with the activity, so the picks, route and map position survive rotation and tab switches.
         viewModel = new ViewModelProvider(requireActivity()).get(RouteViewModel.class);
