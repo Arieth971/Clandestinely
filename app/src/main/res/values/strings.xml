@@ -137,27 +137,32 @@
     <string name="settings_save_failed">Couldn\'t save your settings. Try again.</string>
 
     <!-- M7 Emergency info -->
-    <string name="emergency_call_security">UM SECURITY</string>
+    <string name="emergency_call_security" translatable="false">UM SECURITY</string>
+    <string name="emergency_call_security_desc" translatable="false">U M SECURITY</string>
     <string name="emergency_call_999">CALL 999</string>
     <string name="emergency_directory_title">UM &amp; Pantai Emergency Directory</string>
+    <string name="emergency_directory_title_desc">U M &amp; Pantai Emergency Directory</string>
     <string name="emergency_ambulance_name">PPUM / UMMC Ambulance Hotline</string>
     <string name="emergency_ambulance_detail">03-7949 2898 • Severe injuries &amp; lightning strikes</string>
     <string name="emergency_ambulance_call">Call Ambulance</string>
-    <string name="emergency_clinic_name">UM Student Health Clinic (Klinik Pelajar)</string>
+    <string name="emergency_clinic_name" translatable="false">UM Student Health Clinic (Klinik Pelajar)</string>
+    <string name="emergency_clinic_name_desc" translatable="false">U M Student Health Clinic (Klinik Pelajar)</string>
     <string name="emergency_clinic_detail">03-7967 3212 • Campus medical care</string>
     <string name="emergency_clinic_call">Call Clinic</string>
-    <string name="emergency_bomba_name">Bomba (Pantai Fire &amp; Rescue)</string>
-    <string name="emergency_bomba_detail">03-2282 4444 • Flash floods &amp; trapped vehicles</string>
+    <string name="emergency_bomba_name">Bomba (Fire &amp; Rescue)</string>
+    <string name="emergency_bomba_detail">03-2282 4444 • Flash floods &amp; trapped vehicles</string>f
     <string name="emergency_bomba_call">Call Bomba</string>
     <string name="emergency_jpphb_name">JPPHB (UM Estates &amp; Facilities)</string>
+    <string name="emergency_jpphb_name_desc">JPPHB (U M Estates &amp; Facilities)</string>
     <string name="emergency_jpphb_detail">03-7967 3999 • Fallen trees &amp; damaged facilities (8am–5pm)</string>
     <string name="emergency_jpphb_call">Call JPPHB</string>
     <string name="emergency_sop_title">Campus Weather Hazard SOPs (Tap to Expand)</string>
+    <string name="emergency_sop_title_desc">Campus Weather Hazard S O Pees (Tap to Expand)</string>
     <string name="emergency_sop_expand">Expand</string>
     <string name="emergency_sop_lightning_title">⚡ Thunderstorms &amp; Lightning</string>
-    <string name="emergency_sop_lightning_body">• Move immediately inside concrete faculty buildings, Central Library, or Kolej Kediaman.\n• Avoid open areas such as Varsity Lake, Varsity Field, and campus bus stops without lightning protection.\n• Never shelter under tall trees.</string>
+    <string name="emergency_sop_lightning_body">• SHELTER IMMEDIATELY: Move into fully enclosed concrete faculty buildings, Central Library, or Kolej Kediaman at the first sound of thunder.\n• UNSAFE ZONES: Avoid open areas like Varsity Lake, Varsity Field, outdoor sports courts, and bus shelters without lightning protection.\n• HAZARDS: Never shelter under tall isolated trees or hold metal poles/railings during severe lightning.\n• IN CASE OF EMERGENCY: For lightning injuries, call PPUM Ambulance (03-7949 2898) or 999 immediately.</string>
     <string name="emergency_sop_trees_title">🌳 Fallen Trees &amp; Slope Landslips</string>
-    <string name="emergency_sop_trees_body">• Stay alert along tree-lined routes (Lingkungan Budi) during strong gusts.\n• Keep at least 10 meters away from downed power cables.\n• Report blocked campus roads immediately to UM Security (03-7967 7777).</string>
-    <string name="emergency_sop_flood_title">🌊 Flash Floods &amp; Road Ponding</string>
-    <string name="emergency_sop_flood_body">• Avoid low-lying campus exits and underpasses near KL Gate and Pantai Gate during heavy downpours.\n• Never drive or walk through moving floodwater.\n• Move parked vehicles to higher ground if water levels rise.</string>
+    <string name="emergency_sop_trees_body">• HIGH-RISK ROUTES: Exercise extra caution along tree-lined roads (Lingkungan Budi, Rimba Ilmu slope) during strong wind gusts.\n• ELECTRICAL HAZARDS: Stay at least 10 meters away from fallen trees involving power lines, treat all cables as live and dangerous.\n• SLOPE LANDSLIDE: Avoid steep unfortified slopes and muddy runoff areas after prolonged heavy rainfall.\n• REPORT OBSTRUCTIONS: Report downed trees or blocked roads to UM Security (03-7967 7777) or JPPHB (03-7967 3999).</string>
+    <string name="emergency_sop_flood_title">🌊 Flash Floods</string>
+    <string name="emergency_sop_flood_body">• HIGH-RISK ZONES: Avoid low-lying campus exits and underpasses near KL Gate, Pantai Gate, and DTC during heavy rain.\n• FLOODWATER DANGER: Never walk or drive through moving water, 15 cm of flowing water can knock you down and 30 cm can float a car.\n• DRAIN SAFETY: Watch for hidden open drains or displaced manhole covers submerged in water.\n• VEHICLES &amp; RESCUE: Move parked cars to elevated areas. Call Bomba Pantai (03-2282 4444) or UM Security (03-7967 7777) for flood rescue.</string>
 </resources>
