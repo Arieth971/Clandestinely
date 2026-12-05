@@ -6,7 +6,7 @@
     android:id="@+id/home_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/navy_deep"
+    android:background="@color/bg_main"
     android:padding="16dp">
 
     <!-- Big outer card: fills the screen above the bottom nav. -->
@@ -14,8 +14,8 @@
         android:id="@+id/card_outer"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@color/navy_deep"
-        android:backgroundTint="@color/navy_deep"
+        android:background="@color/bg_main"
+        android:backgroundTint="@color/bg_main"
         app:cardBackgroundColor="@android:color/transparent"
         app:cardCornerRadius="24dp"
         app:cardElevation="0dp"
@@ -35,7 +35,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/navy_deep"
+                android:background="@color/bg_main"
                 android:padding="16dp">
 
                 <TextView
@@ -46,7 +46,7 @@
                     android:gravity="center"
                     android:text="@string/home_location"
                     android:textAppearance="?attr/textAppearanceHeadlineLarge"
-                    android:textColor="@color/sand_yellow"
+                    android:textColor="@color/accent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -57,7 +57,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    app:cardBackgroundColor="@color/navy_mid"
+                    app:cardBackgroundColor="@color/bg_panel"
                     app:cardCornerRadius="24dp"
                     app:cardElevation="0dp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -75,8 +75,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?attr/textAppearanceHeadlineLarge"
-                            android:textColor="@color/sand_yellow"
+                            android:textSize="98sp"
+                            android:textColor="@color/accent"
                             app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             tools:text="31°C" />
 
@@ -85,11 +87,13 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:textAppearance="?attr/textAppearanceBodyLarge"
-                            android:textColor="@color/sand_yellow"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:textColor="@color/accent"
+                            android:textSize="22sp"
                             app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/TVTemperature"
-                            tools:text="Feels like 36°C" />
+                            tools:text="Feels like 31°C" />
 
                         <TextView
                             android:id="@+id/TVHumidity"
@@ -97,7 +101,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:textAppearance="?attr/textAppearanceBodyLarge"
-                            android:textColor="@color/sand_yellow"
+                            android:textColor="@color/accent"
+                            android:visibility="gone"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/TVFeelsLike"
                             tools:text="Humidity 78%" />
@@ -108,7 +113,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:textAppearance="?attr/textAppearanceBodyLarge"
-                            android:textColor="@color/sand_yellow"
+                            android:textColor="@color/accent"
+                            android:visibility="gone"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/TVHumidity"
                             tools:text="Rain chance 40%" />
@@ -119,7 +125,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:textAppearance="?attr/textAppearanceBodyLarge"
-                            android:textColor="@color/sand_yellow"
+                            android:textColor="@color/accent"
+                            android:visibility="gone"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/TVRainChance"
                             tools:text="AQI 62" />
@@ -129,11 +136,14 @@
                             android:id="@+id/TVLastUpdated"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
+                            android:layout_marginTop="12dp"
+                            android:alpha="0.7"
                             android:textAppearance="?attr/textAppearanceBodyMedium"
-                            android:textColor="@color/sand_yellow"
+                            android:textSize="15sp"
+                            android:textColor="@color/accent"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/TVAqi"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/TVFeelsLike"
                             tools:text="Updated 3:05 pm" />
 
                         <!-- Pill from the mockup. Purpose still to confirm with Intan. -->
@@ -141,9 +151,9 @@
                             android:id="@+id/card_summary"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="24dp"
+                            android:layout_marginTop="20dp"
                             android:minHeight="48dp"
-                            app:cardBackgroundColor="@color/sand_yellow"
+                            app:cardBackgroundColor="@color/accent"
                             app:cardCornerRadius="24dp"
                             app:cardElevation="0dp"
                             app:layout_constraintBottom_toBottomOf="parent"
@@ -160,14 +170,25 @@
                                 android:gravity="center"
                                 android:padding="12dp"
                                 android:textAppearance="?attr/textAppearanceBodyLarge"
-                                android:textColor="@color/navy_deep"
+                                android:textColor="@color/bg_main"
                                 tools:text="Thunderstorm" />
                         </com.google.android.material.card.MaterialCardView>
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Alert state only (mockup 3.2). Pinned to the bottom of the outer card. -->
+                <!-- M3 tip card: top tip for the current weather. Tap opens the Tips screen. -->
+                <androidx.fragment.app.FragmentContainerView
+                    android:id="@+id/tip_card_container"
+                    android:name="com.example.clandestinely.ui.tips.TipCardFragment"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/card_weather" />
+
+                <!-- Alert state only (mockup 3.2). Sits below the tip card. -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_alert"
                     android:layout_width="0dp"
@@ -179,7 +200,7 @@
                     app:cardElevation="0dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/card_weather"
+                    app:layout_constraintTop_toBottomOf="@id/tip_card_container"
                     app:strokeWidth="0dp"
                     tools:visibility="visible">
 
@@ -226,9 +247,9 @@
                         android:layout_height="56dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1.3"
-                        android:backgroundTint="@color/navy_mid"
-                        android:text="UM SECURITY"
-                        android:textColor="#FFFFFF"
+                        android:backgroundTint="@color/bg_panel"
+                        android:text="@string/emergency_call_security"
+                        android:textColor="@color/text_main"
                         android:textSize="13sp"
                         android:textStyle="bold"
                         app:cornerRadius="10dp"
@@ -242,8 +263,8 @@
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
                         android:backgroundTint="#B71C1C"
-                        android:text="CALL 999"
-                        android:textColor="#FFFFFF"
+                        android:text="@string/emergency_call_999"
+                        android:textColor="@color/text_main"
                         android:textSize="13sp"
                         android:textStyle="bold"
                         app:cornerRadius="10dp"
@@ -257,8 +278,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="UM &amp; Pantai Emergency Directory"
-                    android:textColor="@color/sand_yellow"
+                    android:text="@string/emergency_directory_title"
+                    android:textColor="@color/accent"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
@@ -272,7 +293,7 @@
                     android:layout_marginTop="8dp"
                     android:clickable="true"
                     android:focusable="true"
-                    app:cardBackgroundColor="@color/navy_mid"
+                    app:cardBackgroundColor="@color/bg_panel"
                     app:cardCornerRadius="10dp"
                     app:cardElevation="1dp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -295,23 +316,23 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="PPUM / UMMC Ambulance Hotline"
-                                android:textColor="#FFFFFF"
+                                android:text="@string/emergency_ambulance_name"
+                                android:textColor="@color/text_main"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="03-7949 2898 • Severe injuries &amp; lightning strikes"
-                                android:textColor="#B5E8FD"
+                                android:text="@string/emergency_ambulance_detail"
+                                android:textColor="@color/text_main"
                                 android:textSize="13sp" />
                         </LinearLayout>
 
                         <ImageView
                             android:layout_width="28dp"
                             android:layout_height="28dp"
-                            android:contentDescription="Call Ambulance"
+                            android:contentDescription="@string/emergency_ambulance_call"
                             android:src="@android:drawable/ic_menu_call"
                             app:tint="#D32F2F" />
                     </LinearLayout>
@@ -325,7 +346,7 @@
                     android:layout_marginTop="8dp"
                     android:clickable="true"
                     android:focusable="true"
-                    app:cardBackgroundColor="@color/navy_mid"
+                    app:cardBackgroundColor="@color/bg_panel"
                     app:cardCornerRadius="10dp"
                     app:cardElevation="1dp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -348,25 +369,25 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="UM Student Health Clinic (Klinik Pelajar)"
-                                android:textColor="#FFFFFF"
+                                android:text="@string/emergency_clinic_name"
+                                android:textColor="@color/text_main"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="03-7967 3212 • Campus medical care"
-                                android:textColor="#B5E8FD"
+                                android:text="@string/emergency_clinic_detail"
+                                android:textColor="@color/text_main"
                                 android:textSize="13sp" />
                         </LinearLayout>
 
                         <ImageView
                             android:layout_width="28dp"
                             android:layout_height="28dp"
-                            android:contentDescription="Call Clinic"
+                            android:contentDescription="@string/emergency_clinic_call"
                             android:src="@android:drawable/ic_menu_call"
-                            app:tint="@color/sand_yellow" />
+                            app:tint="@color/accent" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -378,7 +399,7 @@
                     android:layout_marginTop="8dp"
                     android:clickable="true"
                     android:focusable="true"
-                    app:cardBackgroundColor="@color/navy_mid"
+                    app:cardBackgroundColor="@color/bg_panel"
                     app:cardCornerRadius="10dp"
                     app:cardElevation="1dp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -401,25 +422,78 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Bomba (Pantai Fire &amp; Rescue)"
-                                android:textColor="#FFFFFF"
+                                android:text="@string/emergency_bomba_name"
+                                android:textColor="@color/text_main"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="03-2282 4444 • Flash floods &amp; trapped vehicles"
-                                android:textColor="#B5E8FD"
+                                android:text="@string/emergency_bomba_detail"
+                                android:textColor="@color/text_main"
                                 android:textSize="13sp" />
                         </LinearLayout>
 
                         <ImageView
                             android:layout_width="28dp"
                             android:layout_height="28dp"
-                            android:contentDescription="Call Bomba"
+                            android:contentDescription="@string/emergency_bomba_call"
                             android:src="@android:drawable/ic_menu_call"
                             app:tint="#E65100" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- JPPHB (UM Estates / facilities) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardJpphb"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/bg_panel"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="1dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/cardBomba">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/emergency_jpphb_name"
+                                android:textColor="@color/text_main"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/emergency_jpphb_detail"
+                                android:textColor="@color/text_main"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:contentDescription="@string/emergency_jpphb_call"
+                            android:src="@android:drawable/ic_menu_call"
+                            app:tint="@color/accent" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -429,12 +503,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="Campus Weather Hazard SOPs (Tap to Expand)"
-                    android:textColor="@color/sand_yellow"
+                    android:text="@string/emergency_sop_title"
+                    android:textColor="@color/accent"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/cardBomba" />
+                    app:layout_constraintTop_toBottomOf="@id/cardJpphb" />
 
                 <!-- SOP 1: Thunderstorms & Lightning -->
                 <com.google.android.material.card.MaterialCardView
@@ -442,7 +516,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    app:cardBackgroundColor="@color/navy_mid"
+                    app:cardBackgroundColor="@color/bg_panel"
                     app:cardCornerRadius="10dp"
                     app:cardElevation="1dp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -466,17 +540,17 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="⚡ Thunderstorms &amp; Lightning"
-                                android:textColor="#FFFFFF"
+                                android:text="@string/emergency_sop_lightning_title"
+                                android:textColor="@color/brick_red"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
 
                             <ImageView
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
-                                android:contentDescription="Expand"
+                                android:contentDescription="@string/emergency_sop_expand"
                                 android:src="@android:drawable/arrow_down_float"
-                                app:tint="#B5E8FD" />
+                                app:tint="@color/text_main" />
                         </LinearLayout>
 
                         <TextView
@@ -485,8 +559,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:lineSpacingExtra="4dp"
-                            android:text="• Move immediately inside concrete faculty buildings, Central Library, or Kolej Kediaman.\n• Avoid open areas such as Varsity Lake, Varsity Field, and campus bus stops without lightning protection.\n• Never shelter under tall trees."
-                            android:textColor="#B5E8FD"
+                            android:text="@string/emergency_sop_lightning_body"
+                            android:textColor="@color/text_main"
                             android:textSize="13sp"
                             android:visibility="visible" />
                     </LinearLayout>
@@ -498,7 +572,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    app:cardBackgroundColor="@color/navy_mid"
+                    app:cardBackgroundColor="@color/bg_panel"
                     app:cardCornerRadius="10dp"
                     app:cardElevation="1dp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -522,17 +596,17 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="🌳 Fallen Trees &amp; Slope Landslips"
-                                android:textColor="#FFFFFF"
+                                android:text="@string/emergency_sop_trees_title"
+                                android:textColor="@color/brick_red"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
 
                             <ImageView
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
-                                android:contentDescription="Expand"
+                                android:contentDescription="@string/emergency_sop_expand"
                                 android:src="@android:drawable/arrow_down_float"
-                                app:tint="#B5E8FD" />
+                                app:tint="@color/text_main" />
                         </LinearLayout>
 
                         <TextView
@@ -541,8 +615,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:lineSpacingExtra="4dp"
-                            android:text="• Stay alert along tree-lined routes (Lingkungan Budi) during strong gusts.\n• Keep at least 10 meters away from downed power cables.\n• Report blocked campus roads immediately to UM Security (03-7967 7777)."
-                            android:textColor="#B5E8FD"
+                            android:text="@string/emergency_sop_trees_body"
+                            android:textColor="@color/text_main"
                             android:textSize="13sp"
                             android:visibility="gone" />
                     </LinearLayout>
@@ -555,7 +629,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:layout_marginBottom="24dp"
-                    app:cardBackgroundColor="@color/navy_mid"
+                    app:cardBackgroundColor="@color/bg_panel"
                     app:cardCornerRadius="10dp"
                     app:cardElevation="1dp"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -580,17 +654,17 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="🌊 Flash Floods &amp; Road Ponding"
-                                android:textColor="#FFFFFF"
+                                android:text="@string/emergency_sop_flood_title"
+                                android:textColor="@color/brick_red"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
 
                             <ImageView
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
-                                android:contentDescription="Expand"
+                                android:contentDescription="@string/emergency_sop_expand"
                                 android:src="@android:drawable/arrow_down_float"
-                                app:tint="#B5E8FD" />
+                                app:tint="@color/text_main" />
                         </LinearLayout>
 
                         <TextView
@@ -599,8 +673,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:lineSpacingExtra="4dp"
-                            android:text="• Avoid low-lying campus exits and underpasses near KL Gate and Pantai Gate during heavy downpours.\n• Never drive or walk through moving floodwater.\n• Move parked vehicles to higher ground if water levels rise."
-                            android:textColor="#B5E8FD"
+                            android:text="@string/emergency_sop_flood_body"
+                            android:textColor="@color/text_main"
                             android:textSize="13sp"
                             android:visibility="gone" />
                     </LinearLayout>
