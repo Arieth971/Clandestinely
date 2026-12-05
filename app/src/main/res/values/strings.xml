@@ -149,13 +149,14 @@
     <string name="emergency_clinic_name_desc" translatable="false">U M Student Health Clinic (Klinik Pelajar)</string>
     <string name="emergency_clinic_detail">03-7967 3212 • Campus medical care</string>
     <string name="emergency_clinic_call">Call Clinic</string>
-    <string name="emergency_bomba_name">Bomba (Fire &amp; Rescue)</string>
-    <string name="emergency_bomba_detail">03-2282 4444 • Flash floods &amp; trapped vehicles</string>f
+    <string name="emergency_bomba_name">Bomba (Pantai Fire &amp; Rescue)</string>
+    <string name="emergency_bomba_detail">03-2282 4444 • Flash floods &amp; trapped vehicles</string>
     <string name="emergency_bomba_call">Call Bomba</string>
     <string name="emergency_jpphb_name">JPPHB (UM Estates &amp; Facilities)</string>
     <string name="emergency_jpphb_name_desc">JPPHB (U M Estates &amp; Facilities)</string>
     <string name="emergency_jpphb_detail">03-7967 3999 • Fallen trees &amp; damaged facilities (8am–5pm)</string>
     <string name="emergency_jpphb_call">Call JPPHB</string>
+    <string name="emergency_no_dialer">No phone app found to dial %1$s</string>
     <string name="emergency_sop_title">Campus Weather Hazard SOPs (Tap to Expand)</string>
     <string name="emergency_sop_title_desc">Campus Weather Hazard S O Pees (Tap to Expand)</string>
     <string name="emergency_sop_expand">Expand</string>
