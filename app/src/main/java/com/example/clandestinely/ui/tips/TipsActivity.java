@@ -1,6 +1,7 @@
 package com.example.clandestinely.ui.tips;
 
 import android.content.pm.ApplicationInfo;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,6 +15,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.example.clandestinely.ui.theme.TextSizeHelper;
 import com.example.clandestinely.R;
 import com.example.clandestinely.data.model.Schema;
 import com.example.clandestinely.data.repository.CurrentWeatherStates;
@@ -33,6 +35,13 @@ import java.util.List;
  * before the weather module (M1) is connected.
  */
 public class TipsActivity extends AppCompatActivity {
+
+    /** M6: applies the text size setting (normal / large) to this screen. */
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(TextSizeHelper.wrap(newBase));
+    }
+
 
     private TipsViewModel viewModel;
     private ChipGroup stateChips;
