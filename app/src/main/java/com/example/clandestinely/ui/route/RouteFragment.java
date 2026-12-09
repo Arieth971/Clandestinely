@@ -16,10 +16,12 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.clandestinely.R;
 import com.example.clandestinely.data.repository.HazardRepository;
 import com.example.clandestinely.ui.report.HazardMarkerManager;
+import com.example.clandestinely.route.engine.RouteMode;
 import com.example.clandestinely.route.model.CampusGraph;
 import com.example.clandestinely.route.model.Node;
 import com.example.clandestinely.route.model.Route;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 
 import org.osmdroid.config.Configuration;
@@ -40,6 +42,7 @@ import java.util.function.Consumer;
  * M4 Route screen.
  * Week 5: shows the UM campus map with every place and path from campus_graph.json.
  * Week 6: pick From and To, and the Fastest route is drawn with its distance and walking time.
+ * Week 7: Fastest / Shadiest / Driest buttons pick the route mode.
  * Intan's bottom navigation shows it with: new RouteFragment().
  */
 public class RouteFragment extends Fragment {
@@ -77,6 +80,7 @@ public class RouteFragment extends Fragment {
         MaterialAutoCompleteTextView fromField = view.findViewById(R.id.route_from);
         MaterialAutoCompleteTextView toField = view.findViewById(R.id.route_to);
         TextView resultText = view.findViewById(R.id.route_result);
+        MaterialButtonToggleGroup modeGroup = view.findViewById(R.id.route_mode_group);
 
         mapView = view.findViewById(R.id.campus_map);
         mapView.setTileSource(TileSourceFactory.MAPNIK);
@@ -99,6 +103,14 @@ public class RouteFragment extends Fragment {
             mapView.getController().setZoom(START_ZOOM);
             mapView.getController().setCenter(UM_CENTRE);
         }
+
+        // The mode buttons. Show the saved mode first, then listen, so coming back doesn't re-run the route.
+        modeGroup.check(buttonFor(viewModel.getMode()));
+        modeGroup.addOnButtonCheckedListener((group, buttonId, isChecked) -> {
+            if (isChecked) {
+                viewModel.setMode(modeFor(buttonId));
+            }
+        });
 
         // 1. When the map data is loaded: draw it and fill the two pickers.
         viewModel.getGraph().observe(getViewLifecycleOwner(), graph -> {
@@ -133,7 +145,12 @@ public class RouteFragment extends Fragment {
         });
     }
 
-    /** The words under the pickers, e.g. "Fastest: 1,295 m · about 16 min walk". */
+    /**
+     * The words under the pickers, e.g.
+     * "Fastest: 1,295 m · about 16 min walk",
+     * "Driest: 1,418 m · about 18 min walk · 695 m roofed" or
+     * "Shadiest: 1,394 m · about 17 min walk · 54% shade".
+     */
     private String describe(@Nullable Route route) {
         if (route == null) {
             return getString(R.string.route_not_found);
@@ -141,8 +158,45 @@ public class RouteFragment extends Fragment {
         if (route.getEdges().isEmpty()) {
             return getString(R.string.route_same_place);
         }
-        String metres = String.format(Locale.getDefault(), "%,d", Math.round(route.getDistanceM()));
-        return getString(R.string.route_result, metres, route.getWalkingMinutes());
+        RouteMode mode = viewModel.getRouteMode();
+        String text = getString(R.string.route_result, getString(nameOf(mode)),
+                metres(route.getDistanceM()), route.getWalkingMinutes());
+        switch (mode) {
+            case DRIEST:
+                return getString(R.string.route_result_roofed, text, metres(route.getRoofedDistanceM()));
+            case SHADIEST:
+                return getString(R.string.route_result_shade, text,
+                        (int) Math.round(route.getAverageShade() * 100));
+            default:
+                return text;
+        }
+    }
+
+    /** e.g. 1294.6 becomes "1,295". */
+    private static String metres(double metres) {
+        return String.format(Locale.getDefault(), "%,d", Math.round(metres));
+    }
+
+    private static int nameOf(RouteMode mode) {
+        switch (mode) {
+            case SHADIEST: return R.string.route_mode_shadiest;
+            case DRIEST:   return R.string.route_mode_driest;
+            default:       return R.string.route_mode_fastest;
+        }
+    }
+
+    private static int buttonFor(RouteMode mode) {
+        switch (mode) {
+            case SHADIEST: return R.id.route_mode_shadiest;
+            case DRIEST:   return R.id.route_mode_driest;
+            default:       return R.id.route_mode_fastest;
+        }
+    }
+
+    private static RouteMode modeFor(int buttonId) {
+        if (buttonId == R.id.route_mode_shadiest) return RouteMode.SHADIEST;
+        if (buttonId == R.id.route_mode_driest) return RouteMode.DRIEST;
+        return RouteMode.FASTEST;
     }
 
     /** The 23 named places, sorted A to Z by name, for the pickers. */

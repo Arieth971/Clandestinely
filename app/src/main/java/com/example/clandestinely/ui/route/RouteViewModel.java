@@ -8,8 +8,8 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.clandestinely.route.data.GraphRepository;
-import com.example.clandestinely.route.engine.EdgeCost;
 import com.example.clandestinely.route.engine.RouteFinder;
+import com.example.clandestinely.route.engine.RouteMode;
 import com.example.clandestinely.route.model.CampusGraph;
 import com.example.clandestinely.route.model.Route;
 
@@ -18,7 +18,7 @@ import java.util.concurrent.Executors;
 
 /**
  * The Route screen's "brain". It loads the campus graph once (in the background), remembers
- * which places the user picked, and finds the route between them (also in the background).
+ * which places and route mode the user picked, and finds the route (also in the background).
  * It also remembers where the user left the map (centre and zoom). It is shared with the
  * activity, so all of this survives rotating the phone and switching tabs.
  * The screen (RouteFragment) only watches it and draws.
@@ -34,6 +34,8 @@ public class RouteViewModel extends AndroidViewModel {
     private volatile RouteFinder finder;   // ready once the graph has loaded
     private String fromId;
     private String toId;
+    private volatile RouteMode mode = RouteMode.FASTEST;        // the mode button that's picked
+    private volatile RouteMode routeMode = RouteMode.FASTEST;   // the mode the shown route was found with
 
     /** True when a newly found route hasn't been zoomed to yet (see takeZoomRequest). */
     private volatile boolean zoomToNewRoute;
@@ -63,6 +65,10 @@ public class RouteViewModel extends AndroidViewModel {
 
     public String getFromId() { return fromId; }
     public String getToId() { return toId; }
+    public RouteMode getMode() { return mode; }
+
+    /** Which mode the current route was found with (for the words under the pickers). */
+    public RouteMode getRouteMode() { return routeMode; }
 
     /**
      * Returns true once for each newly found route, then false until the next one. The screen
@@ -99,6 +105,15 @@ public class RouteViewModel extends AndroidViewModel {
         findRouteIfReady();
     }
 
+    /** Called when the user taps Fastest, Shadiest or Driest. */
+    public void setMode(RouteMode newMode) {
+        if (newMode == mode) {
+            return;   // same button again (e.g. after rotating): nothing to do
+        }
+        mode = newMode;
+        findRouteIfReady();
+    }
+
     private void loadGraph() {
         background.execute(() -> {
             try {
@@ -111,16 +126,18 @@ public class RouteViewModel extends AndroidViewModel {
         });
     }
 
-    /** Week 6: always the Fastest route (EdgeCost.DISTANCE). Week 7 adds Shadiest and Driest. */
+    /** Finds the route for the picked places and mode, once both places are picked. */
     private void findRouteIfReady() {
         final String from = fromId;
         final String to = toId;
+        final RouteMode currentMode = mode;
         final RouteFinder currentFinder = finder;
         if (from == null || to == null || currentFinder == null) {
             return;
         }
         background.execute(() -> {
-            Route found = currentFinder.find(from, to, EdgeCost.DISTANCE);
+            Route found = currentFinder.find(from, to, currentMode.cost());
+            routeMode = currentMode;
             zoomToNewRoute = true;      // a new route: zoom to it once
             route.postValue(found);
         });

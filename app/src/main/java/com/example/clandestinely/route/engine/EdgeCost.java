@@ -6,8 +6,8 @@ import com.example.clandestinely.route.model.Edge;
  * How "expensive" it is to walk one path segment. The RouteFinder always picks the route
  * with the lowest total cost, so changing the cost changes which route wins.
  *
- * Week 6 only needs DISTANCE (Fastest mode). Week 7's Shadiest and Driest modes will be
- * other EdgeCost rules (e.g. "an open-air path counts as longer when it rains").
+ * DISTANCE is the plain length. WeightedCost adds the weather (Shadiest and Driest modes,
+ * e.g. "an open-air path counts as longer when it rains"). See RouteMode.
  */
 public interface EdgeCost {
 
