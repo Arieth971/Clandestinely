@@ -138,16 +138,16 @@
     <string name="settings_save_failed">Couldn\'t save your settings. Try again.</string>
 
     <!-- M7 Emergency info -->
-    <string name="emergency_call_security" translatable="false">UM SECURITY</string>
-    <string name="emergency_call_security_desc" translatable="false">U M SECURITY</string>
+    <string name="emergency_call_security">UM SECURITY</string>
+    <string name="emergency_call_security_desc">U M SECURITY</string>
     <string name="emergency_call_999">CALL 999</string>
     <string name="emergency_directory_title">UM &amp; Pantai Emergency Directory</string>
     <string name="emergency_directory_title_desc">U M &amp; Pantai Emergency Directory</string>
     <string name="emergency_ambulance_name">PPUM / UMMC Ambulance Hotline</string>
     <string name="emergency_ambulance_detail">03-7949 2898 • Severe injuries &amp; lightning strikes</string>
     <string name="emergency_ambulance_call">Call Ambulance</string>
-    <string name="emergency_clinic_name" translatable="false">UM Student Health Clinic (Klinik Pelajar)</string>
-    <string name="emergency_clinic_name_desc" translatable="false">U M Student Health Clinic (Klinik Pelajar)</string>
+    <string name="emergency_clinic_name">UM Student Health Clinic (Klinik Pelajar)</string>
+    <string name="emergency_clinic_name_desc">U M Student Health Clinic (Klinik Pelajar)</string>
     <string name="emergency_clinic_detail">03-7967 3212 • Campus medical care</string>
     <string name="emergency_clinic_call">Call Clinic</string>
     <string name="emergency_bomba_name">Bomba (Pantai Fire &amp; Rescue)</string>
