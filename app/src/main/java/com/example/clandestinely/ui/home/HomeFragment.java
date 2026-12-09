@@ -10,8 +10,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.clandestinely.R;
 import com.example.clandestinely.data.model.CurrentWeather;
@@ -52,6 +54,17 @@ public class HomeFragment extends Fragment {
         // 3. Update the screen whenever new weather arrives
         viewModel.getWeather().observe(getViewLifecycleOwner(), this::showWeather);
         viewModel.getHourly().observe(getViewLifecycleOwner(), CurrentWeatherStates::updateHourly); // M3: next hours for the Gemini tip
+
+        // Pull down to fetch fresh weather; the spinner stops when the fetch finishes or fails.
+        SwipeRefreshLayout swipeRefresh = view.findViewById(R.id.swipe_refresh);
+        swipeRefresh.setColorSchemeColors(ContextCompat.getColor(requireContext(), R.color.sand_yellow));
+        swipeRefresh.setProgressBackgroundColorSchemeColor(
+                ContextCompat.getColor(requireContext(), R.color.navy_mid));
+        swipeRefresh.setOnRefreshListener(viewModel::refresh);
+        viewModel.isRefreshing().observe(getViewLifecycleOwner(), refreshing -> {
+            // Only hide it here; the launch-time fetch shouldn't show a spinner.
+            if (!Boolean.TRUE.equals(refreshing)) swipeRefresh.setRefreshing(false);
+        });
 
         // 4. Delegate Emergency & Calling Features to EmergencyInfo
         EmergencyInfo.setupEmergencyFeatures(this, view, phoneNumber ->
