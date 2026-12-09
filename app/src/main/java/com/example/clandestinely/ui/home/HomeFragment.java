@@ -7,8 +7,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
@@ -30,17 +28,6 @@ import java.util.List;
 public class HomeFragment extends Fragment {
 
     private TextView textTemperature, textFeelsLike, textHumidity, textRainChance, textAqi, textLastUpdated, textSummary;
-    private String pendingPhoneNumber;
-
-    private final ActivityResultLauncher<String> requestPermissionLauncher =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
-                // Denied: open the dialer with the number filled in instead.
-                if (isGranted) {
-                    EmergencyInfo.startCallIntent(this, pendingPhoneNumber);
-                } else {
-                    EmergencyInfo.startDialIntent(this, pendingPhoneNumber);
-                }
-            });
 
     @Nullable
     @Override
@@ -80,10 +67,8 @@ public class HomeFragment extends Fragment {
         });
 
         // 4. Delegate Emergency & Calling Features to EmergencyInfo
-        EmergencyInfo.setupEmergencyFeatures(this, view, phoneNumber -> {
-            pendingPhoneNumber = phoneNumber;
-            EmergencyInfo.makePhoneCall(this, requestPermissionLauncher, phoneNumber);
-        });
+        EmergencyInfo.setupEmergencyFeatures(this, view, phoneNumber ->
+                EmergencyInfo.startDialIntent(this, phoneNumber));
     }
 
     private void showWeather(CurrentWeather w) {
