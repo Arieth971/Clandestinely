@@ -55,7 +55,7 @@
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Fastest / Shadiest / Driest. Exactly one is always picked. -->
+            <!-- Fastest / Shadiest / Driest. Exactly one is always picked. Small side padding so "Shadiest" fits. -->
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/route_mode_group"
                 android:layout_width="match_parent"
@@ -68,6 +68,9 @@
                 <Button
                     android:id="@+id/route_mode_fastest"
                     style="?attr/materialButtonOutlinedStyle"
+                    android:maxLines="1"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -76,6 +79,9 @@
                 <Button
                     android:id="@+id/route_mode_shadiest"
                     style="?attr/materialButtonOutlinedStyle"
+                    android:maxLines="1"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -84,6 +90,9 @@
                 <Button
                     android:id="@+id/route_mode_driest"
                     style="?attr/materialButtonOutlinedStyle"
+                    android:maxLines="1"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
