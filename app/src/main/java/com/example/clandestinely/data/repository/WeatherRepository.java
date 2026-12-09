@@ -84,6 +84,8 @@ public class WeatherRepository {
      * Calls both OpenMeteoApi and OpenMeteoAirQualityApi
      */
     public void refresh() {
+        // Already loading: let that request finish (and stop the spinner) instead of starting a second one.
+        if (Boolean.TRUE.equals(refreshing.getValue())) return;
         refreshing.setValue(true);
         CurrentWeather currentWeather = cache.load();
         if (currentWeather != null) {
