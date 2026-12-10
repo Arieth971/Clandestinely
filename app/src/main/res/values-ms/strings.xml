@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <string name="sign_in_welcome">Selamat datang ke\nCuacaUM!</string>
-
 
     <!-- Login Screen -->
     <string name="sign_in_google">Log masuk dengan Google</string>
@@ -139,8 +137,6 @@
     <string name="profile_title">Profil</string>
     <string name="profile_saved_locations">Lokasi Tersimpan</string>
     <string name="profile_language">Bahasa</string>
-
-
     <string name="profile_accessibility">Tetapan Kebolehcapaian</string>
     <string name="profile_health">Sensitiviti Kesihatan</string>
     <string name="sensitivity_asthma">Asma</string>
@@ -159,6 +155,7 @@
     <string name="profile_sign_out">Log keluar</string>
     <string name="language_title_back">‹  Bahasa</string>
     <string name="language_change_confirm">Adakah anda pasti mahu menukar bahasa aplikasi daripada %1$s kepada %2$s?</string>
+    
     <string name="dialog_no">Tidak</string>
     <string name="dialog_yes">Ya</string>
     <string name="saved_title">‹ Lokasi Disimpan</string>
