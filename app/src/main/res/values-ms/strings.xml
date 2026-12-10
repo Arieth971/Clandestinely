@@ -35,7 +35,7 @@
     <string name="home_humidity">Kelembapan %1$d%%</string>
     <string name="home_rain_chance">Kebarangkalian hujan %1$d%%</string>
     <string name="home_aqi">AQI %1$d</string>
-    <string name="home_aqi_unavailable">AQI tidak boleh diakses</string>
+    <string name="home_aqi_unavailable">AQI tidak dapat diakses</string>
     <string name="home_last_updated">Dikemas kini %1$s</string>
     <string name="summary_normal">☀️ Tiada amaran cuaca pada masa sekarang</string>
     <string name="summary_rain">🌧️ Kemungkinan besar hujan pada jam ini</string>
@@ -62,13 +62,13 @@
     <string name="tips_see_all">Lihat semua petua ›</string>
     <string name="nav_forecast">Ramalan</string>
     <string name="nav_route">Laluan</string>
-    <string name="nav_ai_chat">sembang AI</string>
+    <string name="nav_ai_chat">Sembang Dengan AI</string>
     <string name="nav_report">Lapor</string>
     <string name="nav_profile">Profil</string>
 
     <!-- M1 Forecast -->
     <string name="forecast_location">Kuala Lumpur</string>
-    <string name="forecast_hourly">Ramalan Mengikut Jam</string>
+    <string name="forecast_hourly">Ramalan Setiap Jam</string>
     <string name="forecast_daily">Ramalan Harian</string>
     <string name="forecast_hour">%1$s</string>
     <string name="forecast_temperature">%1$.0f°</string>
